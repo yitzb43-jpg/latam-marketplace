@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Product page with transparent pricing</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#0B5D4E}a:hover{color:#084638}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #12261F; background: #F7F9F8; font-size: 16px; line-height: 1.5; min-height: 100%">
+<header style="border-bottom: 1px solid #DCE3DE; background: #FFFFFF">
+<div style="max-width: 1200px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px">
+<a href="US-Product.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #12261F">
+<span aria-hidden="true" style="width: 36px; height: 36px; border-radius: 9px; background: #0B5D4E; display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F5B301" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l8-4 8 4-8 4-8-4z"></path><path d="M4 8v8l8 4 8-4V8"></path></svg>
+</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; letter-spacing: -0.01em">[Your Brand]</span>
+</a>
+<form role="search" style="flex: 999 1 380px; min-width: 0; display: flex; border: 2px solid #0B5D4E; border-radius: 10px; overflow: hidden">
+<label for="q-p" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search products or suppliers</label>
+<input id="q-p" type="search" placeholder="Search products or suppliers" style="flex: 1 1 auto; min-width: 0; border: 0; outline: 0; padding: 0 16px; height: 44px; font: inherit; color: #12261F">
+<button type="submit" style="border: 0; background: #0B5D4E; color: #FFFFFF; font: inherit; font-weight: 600; padding: 0 20px; height: 44px; cursor: pointer">Search</button>
+</form>
+<div style="display: flex; align-items: center; gap: 16px">
+<a href="US-Order.dc.html" style="color: #12261F; text-decoration: none; font-weight: 600; padding: 12px 4px">My orders</a>
+<a href="#account" style="color: #12261F; text-decoration: none; font-weight: 600; padding: 12px 4px">Account</a>
+</div>
+</div>
+</header>
+<main style="max-width: 1200px; margin: 0 auto; padding: 24px 24px 64px; display: flex; flex-direction: column; gap: 24px">
+<nav aria-label="Breadcrumb" style="display: flex; flex-wrap: wrap; gap: 0 8px; font-size: 14px; color: #51615B">
+<a href="#cat" style="color: #51615B">Food and beverages</a><span aria-hidden="true">/</span><a href="#cat" style="color: #51615B">Coffee</a><span aria-hidden="true">/</span><span>Whole bean coffee, 5 lb</span>
+</nav>
+
+<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div data-picture-slot style="width: 100%; aspect-ratio: 4 / 3; background: #E3EEEA; border-radius: 16px; display: flex; align-items: center; justify-content: center; color: #3D4A45; font-size: 14px">Product photo</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+<div data-picture-slot style="aspect-ratio: 1 / 1; background: #EEF1EF; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #51615B">Photo</div>
+<div data-picture-slot style="aspect-ratio: 1 / 1; background: #EEF1EF; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #51615B">Photo</div>
+<div data-picture-slot style="aspect-ratio: 1 / 1; background: #EEF1EF; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #51615B">Photo</div>
+<div data-picture-slot style="aspect-ratio: 1 / 1; background: #EEF1EF; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #51615B">Photo</div>
+</div>
+</div>
+
+<div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 34px; line-height: 40px; font-weight: 700">Whole bean coffee, 5 lb bag</h1>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; font-size: 15px">
+<a href="#supplier" style="font-weight: 600">Finca Sur</a>
+<span style="display: inline-flex; align-items: center; gap: 4px; color: #0B5D4E; font-weight: 600"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg> Verified supplier</span>
+<span style="color: #51615B">Ships from Miami, FL</span>
+</div>
+</div>
+
+<section aria-label="Price" style="background: #FFFFFF; border: 1px solid #DCE3DE; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; align-items: baseline; gap: 8px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 40px; line-height: 44px; font-weight: 700">{{unitPrice}}</span>
+<span style="color: #51615B">per bag at this quantity</span>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 14px; font-weight: 600; color: #3D4A45">Buy more, pay less per bag</span>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{tiers}}" as="t" hint-placeholder-count="3">
+<div style="{{t.style}}"><div style="font-size: 13px">{{t.label}}</div><div style="font-weight: 700">{{t.price}}</div></div>
+</sc-for>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px">
+<span id="qty-label" style="font-weight: 600">Quantity</span>
+<div style="display: flex; align-items: center; border: 1px solid #B9C4BE; border-radius: 10px; overflow: hidden">
+<button type="button" aria-label="One fewer" onClick="{{minus}}" style="width: 44px; height: 44px; border: 0; background: #F4F6F3; font: inherit; font-size: 20px; cursor: pointer">−</button>
+<span aria-labelledby="qty-label" aria-live="polite" style="width: 64px; height: 44px; display: flex; align-items: center; justify-content: center; font-weight: 700">{{qty}}</span>
+<button type="button" aria-label="One more" onClick="{{plus}}" style="width: 44px; height: 44px; border: 0; background: #F4F6F3; font: inherit; font-size: 20px; cursor: pointer">+</button>
+</div>
+<span style="color: #0B5D4E; font-weight: 600; font-size: 14px">120 in stock · ships in 2 business days</span>
+</div>
+
+<div style="border-top: 1px solid #DCE3DE; padding-top: 16px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; font-size: 15px">
+<span>{{qty}} bags × {{unitPrice}}</span><span style="text-align: right">{{itemsTotal}}</span>
+<span>Shipping to 33101 (Miami, FL)</span><span style="text-align: right">{{shipping}}</span>
+<span>Marketplace fees</span><span style="text-align: right; color: #0B5D4E; font-weight: 600">$0.00</span>
+<span style="font-weight: 700; font-size: 18px; border-top: 1px solid #DCE3DE; padding-top: 8px">You pay</span><span style="font-weight: 700; font-size: 18px; text-align: right; border-top: 1px solid #DCE3DE; padding-top: 8px">{{total}}</span>
+</div>
+<span style="font-size: 13px; color: #51615B; margin-top: -12px">This is the full price. Nothing is added at checkout. <a href="#zip">Change ZIP code</a></span>
+
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="US-Checkout.dc.html" style="flex: 1 1 200px; text-align: center; background: #0B5D4E; color: #FFFFFF; text-decoration: none; font-weight: 700; padding: 14px 20px; border-radius: 10px">Buy now: {{total}}</a>
+<a href="#quote" style="flex: 1 1 200px; text-align: center; background: #FFFFFF; color: #0B5D4E; text-decoration: none; font-weight: 700; padding: 12px 20px; border-radius: 10px; border: 2px solid #0B5D4E">Ask for a quote instead</a>
+</div>
+<span style="font-size: 13px; color: #51615B; margin-top: -8px">Buying 200 or more, or need custom packaging? Ask the supplier for a quote. You'll see their offer here, with the same full breakdown.</span>
+</section>
+
+<div style="display: flex; gap: 12px; align-items: flex-start; background: #E3EEEA; border-radius: 12px; padding: 16px; color: #084638">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6l8-3z"></path><path d="M8.5 12l2.5 2.5 4.5-5"></path></svg>
+<div style="display: flex; flex-direction: column; gap: 2px"><b>Your payment is protected</b><span style="font-size: 14px; line-height: 22px; color: #12261F">We hold your money until you confirm the order arrived as described. If it doesn't, you get it back.</span></div>
+</div>
+</div>
+</div>
+
+<section style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+<div style="background: #FFFFFF; border: 1px solid #DCE3DE; border-radius: 12px; padding: 20px"><b>Details</b><p style="margin: 6px 0 0; font-size: 14px; color: #51615B">Origin: Huila, Colombia. Medium roast. Roasted to order. 5 lb resealable bag.</p></div>
+<div style="background: #FFFFFF; border: 1px solid #DCE3DE; border-radius: 12px; padding: 20px"><b>Shipping and returns</b><p style="margin: 6px 0 0; font-size: 14px; color: #51615B">Ships in 2 business days by ground freight. Returns accepted within 14 days if unopened.</p></div>
+<div style="background: #FFFFFF; border: 1px solid #DCE3DE; border-radius: 12px; padding: 20px"><b>About the supplier</b><p style="margin: 6px 0 0; font-size: 14px; color: #51615B">Finca Sur. Verified business, ships from Miami. Usually replies within a few hours.</p></div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1400}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { qty: 12 }; }
+  renderVals() {
+    const qty = this.state.qty;
+    const tiers = [
+      { min: 1, max: 9, cents: 5000, label: '1 to 9 bags' },
+      { min: 10, max: 49, cents: 4500, label: '10 to 49 bags' },
+      { min: 50, max: 99999, cents: 4200, label: '50 or more' }
+    ];
+    const tier = tiers.find((t) => qty >= t.min && qty <= t.max) || tiers[0];
+    const fmt = (c) => '$' + (c / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const items = tier.cents * qty;
+    const shipping = qty >= 50 ? 0 : 1200 + qty * 150;
+    const base = 'border-radius: 10px; padding: 10px 12px; ';
+    return {
+      qty,
+      unitPrice: fmt(tier.cents),
+      itemsTotal: fmt(items),
+      shipping: shipping === 0 ? 'Free' : fmt(shipping),
+      total: fmt(items + shipping),
+      tiers: tiers.map((t) => ({
+        label: t.label,
+        price: fmt(t.cents) + ' each',
+        style: t === tier
+          ? base + 'background: #0B5D4E; color: #FFFFFF; border: 1px solid #0B5D4E'
+          : base + 'background: #F4F6F3; color: #12261F; border: 1px solid #DCE3DE'
+      })),
+      minus: () => this.setState({ qty: Math.max(1, qty - 1) }),
+      plus: () => this.setState({ qty: Math.min(120, qty + 1) })
+    };
+  }
+}
+</script>
+</body>
+</html>
