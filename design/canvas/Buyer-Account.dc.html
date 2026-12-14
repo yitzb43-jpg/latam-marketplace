@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Mi cuenta de comprador</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#0B5D4E}a:hover{color:#084638}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #12261F; background: #FFFFFF; font-size: 16px; line-height: 1.5">
+
+<div style="background: #084638; color: #E6EFEB; font-size: 14px">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 24px; min-height: 44px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px">
+<span>Comercio mayorista entre empresas de México y América Latina</span>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px">
+<a href="Seller-Center.dc.html" style="color: #E6EFEB; text-decoration: none; padding: 12px 0">Vender aquí</a>
+<a href="#ayuda" style="color: #E6EFEB; text-decoration: none; padding: 12px 0">Ayuda</a>
+<span>MXN $</span>
+<div style="display: flex; align-items: center; border: 1px solid #5E8F82; border-radius: 6px; overflow: hidden">
+<span aria-current="true" style="background: #FFFFFF; color: #084638; font-weight: 700; padding: 11px 12px">ES</span>
+<a href="Buyer-Account-EN.dc.html" aria-label="Switch to English" style="color: #E6EFEB; text-decoration: none; font-weight: 600; padding: 11px 12px">EN</a>
+</div>
+</div>
+</div>
+</div>
+
+<header style="border-bottom: 1px solid #DCE3DE">
+<div style="max-width: 1200px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #12261F">
+<span aria-hidden="true" style="width: 36px; height: 36px; border-radius: 9px; background: #0B5D4E; display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F5B301" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l8-4 8 4-8 4-8-4z"></path><path d="M4 8v8l8 4 8-4V8"></path></svg>
+</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; letter-spacing: -0.01em">[Tu Marca]</span>
+</a>
+<form role="search" style="flex: 999 1 420px; min-width: 0; display: flex; border: 2px solid #0B5D4E; border-radius: 10px; overflow: hidden">
+<label for="q-cuenta" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Buscar productos o proveedores</label>
+<input id="q-cuenta" type="search" placeholder="Busca productos, proveedores o categorías" style="flex: 1 1 auto; min-width: 0; border: 0; outline: 0; padding: 0 16px; height: 48px; font: inherit; color: #12261F">
+<button type="submit" style="border: 0; background: #0B5D4E; color: #FFFFFF; font: inherit; font-weight: 600; padding: 0 22px; height: 48px; display: flex; align-items: center; gap: 8px; cursor: pointer">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+Buscar
+</button>
+</form>
+<div style="display: flex; align-items: center; gap: 12px">
+<a href="Buyer-Account.dc.html" aria-current="page" style="display: flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; color: #12261F; font-weight: 600; padding: 0 4px">
+<span aria-hidden="true" style="width: 32px; height: 32px; border-radius: 50%; background: #0B5D4E; color: #FFFFFF; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center">RN</span>
+Mi cuenta
+</a>
+<a href="#nueva" style="background: #F5B301; color: #12261F; text-decoration: none; font-weight: 700; padding: 12px 18px; border-radius: 10px">Solicitar cotización</a>
+</div>
+</div>
+</header>
+
+<div style="max-width: 1200px; margin: 0 auto; padding: 32px 24px 72px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 32px">
+
+<nav aria-label="Mi cuenta" style="flex: 1 1 236px; min-width: 0; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 4px; font-size: 15px">
+<a href="Buyer-Account.dc.html" aria-current="page" style="flex: 1 1 180px; display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 8px; text-decoration: none; background: #E3EEEA; color: #0B5D4E; font-weight: 700">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>
+Resumen
+</a>
+<a href="#solicitudes" style="flex: 1 1 180px; display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 8px; text-decoration: none; color: #12261F; font-weight: 500">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M7 3h8l4 4v14H7z"></path><path d="M15 3v4h4M10 12h6M10 16h6"></path></svg>
+Cotizaciones
+<span style="margin-left: auto; background: #F5B301; color: #12261F; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px">2</span>
+</a>
+<a href="#pedidos" style="flex: 1 1 180px; display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 8px; text-decoration: none; color: #12261F; font-weight: 500">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M4 8l8-4 8 4-8 4-8-4z"></path><path d="M4 8v8l8 4 8-4V8"></path><path d="M12 12v8"></path></svg>
+Pedidos
+</a>
+<a href="#mensajes" style="flex: 1 1 180px; display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 8px; text-decoration: none; color: #12261F; font-weight: 500">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M4 5h16v11H9l-5 4V5z"></path></svg>
+Mensajes
+<span style="margin-left: auto; background: #F5B301; color: #12261F; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px">3</span>
+</a>
+<a href="#facturas" style="flex: 1 1 180px; display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 8px; text-decoration: none; color: #12261F; font-weight: 500">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"></path><path d="M9 8h6M9 12h6"></path></svg>
+Facturas (CFDI)
+</a>
+<a href="#guardados" style="flex: 1 1 180px; display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 8px; text-decoration: none; color: #12261F; font-weight: 500">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M6 3h12v18l-6-4-6 4V3z"></path></svg>
+Proveedores guardados
+</a>
+<a href="#direcciones" style="flex: 1 1 180px; display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 8px; text-decoration: none; color: #12261F; font-weight: 500">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+Direcciones
+</a>
+<a href="#empresa" style="flex: 1 1 180px; display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 8px; text-decoration: none; color: #12261F; font-weight: 500">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5"></path><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14c2.1.9 3.5 3 3.5 6"></path></svg>
+Empresa y usuarios
+</a>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 32px">
+
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 30px; line-height: 1.2; letter-spacing: -0.01em">Mi cuenta</h1>
+<span style="font-size: 15px; color: #51615B">Restaurantes Ejemplo del Norte, S.A. de C.V. · Monterrey, Nuevo León</span>
+</div>
+
+<section aria-labelledby="confirm-title" style="background: #FFF8E1; border: 2px solid #F5B301; border-radius: 16px; padding: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px">
+<div style="flex: 999 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<h2 id="confirm-title" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px; line-height: 1.25; letter-spacing: -0.01em">Confirma la entrega del pedido 1044</h2>
+<p style="margin: 0; color: #3D4A45">Llegó el 8 de noviembre. Al confirmar, liberamos el pago de $36,540.00 MXN a Confecciones Ejemplo.</p>
+<p style="margin: 0; font-size: 14px; color: #51615B">Si algo llegó mal, repórtalo y el pago sigue retenido. Sin reportes, se libera solo en [N] días.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="#confirmar" style="background: #0B5D4E; color: #FFFFFF; text-decoration: none; font-weight: 700; padding: 12px 20px; border-radius: 10px">Confirmar entrega</a>
+<a href="#reportar" style="background: #FFFFFF; color: #12261F; border: 2px solid #12261F; text-decoration: none; font-weight: 700; padding: 10px 20px; border-radius: 10px">Reportar un problema</a>
+</div>
+</section>
+
+<section id="solicitudes" aria-labelledby="rfq-title" style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px">
+<h2 id="rfq-title" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px; line-height: 1.3; letter-spacing: -0.01em">Mis solicitudes de cotización</h2>
+<a href="#solicitudes" style="font-weight: 600; padding: 11px 0">Ver todas</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px">
+<article style="flex: 1 1 380px; min-width: 0; border: 1px solid #DCE3DE; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px">
+<span style="background: #E3EEEA; color: #0B5D4E; font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 999px">3 cotizaciones recibidas</span>
+<span style="font-size: 14px; color: #51615B">Cierra mañana</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<h3 style="margin: 0; font-size: 18px; line-height: 1.3">Playera de algodón con logo bordado</h3>
+<span style="font-size: 15px; color: #51615B">1,200 piezas · Entrega en Monterrey</span>
+</div>
+<span style="font-size: 15px">Mejor precio hasta ahora: <b>$58.50 MXN por pieza</b></span>
+<a href="Compare-Quotes.dc.html" style="align-self: flex-start; background: #0B5D4E; color: #FFFFFF; text-decoration: none; font-weight: 700; padding: 11px 18px; border-radius: 10px">Comparar cotizaciones</a>
+</article>
+<article style="flex: 1 1 380px; min-width: 0; border: 1px solid #DCE3DE; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px">
+<span style="background: #EEF1EF; color: #3D4A45; font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 999px">Esperando cotizaciones</span>
+<span style="font-size: 14px; color: #51615B">Cierra en 6 días</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<h3 style="margin: 0; font-size: 18px; line-height: 1.3">Mandil de gabardina con bolsa</h3>
+<span style="font-size: 15px; color: #51615B">400 piezas · Entrega en Monterrey</span>
+</div>
+<span style="font-size: 15px">Enviada hoy a 6 proveedores verificados</span>
+<a href="#solicitudes" style="align-self: flex-start; background: #FFFFFF; color: #0B5D4E; border: 2px solid #0B5D4E; text-decoration: none; font-weight: 700; padding: 9px 18px; border-radius: 10px">Ver solicitud</a>
+</article>
+</div>
+</section>
+
+<section id="pedidos" aria-labelledby="orders-title" style="display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px">
+<h2 id="orders-title" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px; line-height: 1.3; letter-spacing: -0.01em">Mis pedidos</h2>
+<a href="#pedidos" style="font-weight: 600; padding: 11px 0">Ver todos</a>
+</div>
+<div style="overflow-x: auto">
+<table style="width: 100%; min-width: 640px; border-collapse: collapse; font-size: 15px">
+<thead>
+<tr>
+<th scope="col" style="text-align: left; font-size: 13px; font-weight: 600; color: #51615B; padding: 10px 12px 10px 0; border-bottom: 1px solid #DCE3DE">Pedido</th>
+<th scope="col" style="text-align: left; font-size: 13px; font-weight: 600; color: #51615B; padding: 10px 12px; border-bottom: 1px solid #DCE3DE">Proveedor</th>
+<th scope="col" style="text-align: right; font-size: 13px; font-weight: 600; color: #51615B; padding: 10px 12px; border-bottom: 1px solid #DCE3DE">Total (MXN)</th>
+<th scope="col" style="text-align: left; font-size: 13px; font-weight: 600; color: #51615B; padding: 10px 12px; border-bottom: 1px solid #DCE3DE">Estado</th>
+<th scope="col" style="padding: 10px 0; border-bottom: 1px solid #DCE3DE"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Acción</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding: 12px 12px 12px 0; border-bottom: 1px solid #EEF1EF"><span style="display: block; font-weight: 600">1044</span><span style="display: block; font-size: 14px; color: #51615B">Playera tipo polo con bordado, 600 piezas</span></td>
+<td style="padding: 12px; border-bottom: 1px solid #EEF1EF">Confecciones Ejemplo</td>
+<td style="padding: 12px; border-bottom: 1px solid #EEF1EF; text-align: right; white-space: nowrap">$36,540.00</td>
+<td style="padding: 12px; border-bottom: 1px solid #EEF1EF"><span style="display: inline-block; white-space: nowrap; background: #FFF3CC; color: #6B4A00; font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 999px">Falta tu confirmación</span></td>
+<td style="padding: 12px 0; border-bottom: 1px solid #EEF1EF; text-align: right"><a href="#confirmar" style="display: inline-block; white-space: nowrap; font-weight: 600; padding: 11px 0">Confirmar entrega</a></td>
+</tr>
+<tr>
+<td style="padding: 12px 12px 12px 0; border-bottom: 1px solid #EEF1EF"><span style="display: block; font-weight: 600">1051</span><span style="display: block; font-size: 14px; color: #51615B">Caja para llevar con impresión, 5,000 piezas</span></td>
+<td style="padding: 12px; border-bottom: 1px solid #EEF1EF">Empaques Ejemplo Regio</td>
+<td style="padding: 12px; border-bottom: 1px solid #EEF1EF; text-align: right; white-space: nowrap">$18,560.00</td>
+<td style="padding: 12px; border-bottom: 1px solid #EEF1EF"><span style="display: inline-block; white-space: nowrap; background: #EEF1EF; color: #3D4A45; font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 999px">En tránsito</span></td>
+<td style="padding: 12px 0; border-bottom: 1px solid #EEF1EF; text-align: right"><a href="#pedidos" style="display: inline-block; white-space: nowrap; font-weight: 600; padding: 11px 0">Ver seguimiento</a></td>
+</tr>
+<tr>
+<td style="padding: 12px 12px 12px 0"><span style="display: block; font-weight: 600">1032</span><span style="display: block; font-size: 14px; color: #51615B">Servilleta de tela, 2,000 piezas</span></td>
+<td style="padding: 12px">Blancos Muestra de Puebla</td>
+<td style="padding: 12px; text-align: right; white-space: nowrap">$41,760.00</td>
+<td style="padding: 12px"><span style="display: inline-block; white-space: nowrap; background: #E3EEEA; color: #0B5D4E; font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 999px">Entregado y confirmado</span></td>
+<td style="padding: 12px 0; text-align: right"><a href="#facturas" style="display: inline-block; white-space: nowrap; font-weight: 600; padding: 11px 0">Descargar factura</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+</main>
+</div>
+
+<footer id="ayuda" style="background: #12261F; color: #D5E4DE">
+<div style="max-width: 1200px; margin: 0 auto; padding: 48px 24px 32px; display: flex; flex-wrap: wrap; gap: 32px 48px; font-size: 15px">
+<div style="flex: 2 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; color: #FFFFFF">[Tu Marca]</span>
+<span>El mercado mayorista en línea para empresas de México y América Latina.</span>
+</div>
+<div style="flex: 1 1 160px; min-width: 0; display: flex; flex-direction: column">
+<span style="font-weight: 700; color: #FFFFFF; margin-bottom: 4px">Compradores</span>
+<a href="Main.dc.html" style="color: #D5E4DE; text-decoration: none; padding: 10px 0">Categorías</a>
+<a href="#nueva" style="color: #D5E4DE; text-decoration: none; padding: 10px 0">Solicitar cotización</a>
+<a href="Main.dc.html" style="color: #D5E4DE; text-decoration: none; padding: 10px 0">Pago protegido</a>
+</div>
+<div style="flex: 1 1 160px; min-width: 0; display: flex; flex-direction: column">
+<span style="font-weight: 700; color: #FFFFFF; margin-bottom: 4px">Proveedores</span>
+<a href="Seller-Center.dc.html" style="color: #D5E4DE; text-decoration: none; padding: 10px 0">Vender aquí</a>
+<a href="Seller-Center.dc.html" style="color: #D5E4DE; text-decoration: none; padding: 10px 0">Verificación</a>
+<a href="Seller-Center.dc.html" style="color: #D5E4DE; text-decoration: none; padding: 10px 0">Comisiones</a>
+</div>
+<div style="flex: 1 1 160px; min-width: 0; display: flex; flex-direction: column">
+<span style="font-weight: 700; color: #FFFFFF; margin-bottom: 4px">Empresa</span>
+<a href="#ayuda" style="color: #D5E4DE; text-decoration: none; padding: 10px 0">Centro de ayuda</a>
+<a href="#ayuda" style="color: #D5E4DE; text-decoration: none; padding: 10px 0">Términos y condiciones</a>
+<a href="#ayuda" style="color: #D5E4DE; text-decoration: none; padding: 10px 0">Aviso de privacidad</a>
+</div>
+</div>
+<div style="max-width: 1200px; margin: 0 auto; padding: 20px 24px 28px; border-top: 1px solid #2F443D; font-size: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px">
+<span>© 2026 [Tu Marca]. Todos los derechos reservados.</span>
+<span>Español · <a href="Buyer-Account-EN.dc.html" style="color: #FFFFFF">English</a></span>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1560}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

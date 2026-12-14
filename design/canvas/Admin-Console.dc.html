@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Admin console</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#0B5D4E}a:hover{color:#084638}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-direction: column; font-family: Inter, system-ui, sans-serif; color: #12261F; background: #F4F6F3; font-size: 16px; line-height: 1.5">
+
+<header style="background: #12261F; color: #FFFFFF">
+<div style="padding: 10px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px">
+<a href="Home-EN.dc.html" style="display: flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; color: #FFFFFF">
+<span aria-hidden="true" style="width: 36px; height: 36px; border-radius: 9px; background: #0B5D4E; display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F5B301" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l8-4 8 4-8 4-8-4z"></path><path d="M4 8v8l8 4 8-4V8"></path></svg>
+</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: -0.01em">[Your Brand]</span>
+</a>
+<span style="font-size: 15px; font-weight: 600; color: #D5E4DE; border-left: 1px solid #51615B; padding-left: 16px">Admin console</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px">
+<div style="display: flex; align-items: center; border: 1px solid #5E8F82; border-radius: 8px; overflow: hidden; font-size: 14px">
+<a href="#language" aria-label="Cambiar a español" style="color: #E6EFEB; text-decoration: none; font-weight: 600; padding: 11px 12px">ES</a>
+<span aria-current="true" style="background: #FFFFFF; color: #12261F; font-weight: 700; padding: 11px 12px">EN</span>
+</div>
+<button type="button" style="display: flex; align-items: center; gap: 10px; min-height: 44px; border: 0; background: transparent; font: inherit; color: #FFFFFF; cursor: pointer; padding: 0 4px">
+<span aria-hidden="true" style="width: 32px; height: 32px; border-radius: 50%; background: #F5B301; color: #12261F; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center">OP</span>
+<span style="font-weight: 600; font-size: 15px">Operations team</span>
+</button>
+</div>
+</div>
+</header>
+
+<div style="flex: 1 1 auto; display: flex; flex-wrap: wrap">
+
+<nav aria-label="Sections" style="flex: 1 1 240px; min-width: 0; background: #FFFFFF; border-right: 1px solid #DCE3DE; padding: 20px 16px; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 4px; font-size: 15px">
+<a href="Admin-Console.dc.html" aria-current="page" style="flex: 1 1 200px; display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 8px; text-decoration: none; background: #E3EEEA; color: #0B5D4E; font-weight: 700">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>
+Overview
+</a>
+<a href="#verification" style="flex: 1 1 200px; display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 8px; text-decoration: none; color: #12261F; font-weight: 500">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"></path><path d="M9 12l2 2 4-4"></path></svg>
+Supplier verification
+<span style="margin-left: auto; background: #F5B301; color: #12261F; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px">12</span>
+</a>
+<a href="#listings" style="flex: 1 1 200px; display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 8px; text-decoration: none; color: #12261F; font-weight: 500">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M3 12V4h8l10 10-8 8L3 12z"></path><circle cx="7.5" cy="8.5" r="1.5"></circle></svg>
+Listings review
+<span style="margin-left: auto; background: #F5B301; color: #12261F; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px">27</span>
+</a>
+<a href="#orders" style="flex: 1 1 200px; display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 8px; text-decoration: none; color: #12261F; font-weight: 500">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M4 8l8-4 8 4-8 4-8-4z"></path><path d="M4 8v8l8 4 8-4V8"></path><path d="M12 12v8"></path></svg>
+Orders
+</a>
+<a href="#disputes" style="flex: 1 1 200px; display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 8px; text-decoration: none; color: #12261F; font-weight: 500">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M5 21V4h11l-1.5 4 1.5 4H5"></path></svg>
+Disputes
+<span style="margin-left: auto; background: #F5B301; color: #12261F; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px">3</span>
+</a>
+<a href="#payouts" style="flex: 1 1 200px; display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 8px; text-decoration: none; color: #12261F; font-weight: 500">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><rect x="3" y="6" width="18" height="13" rx="2"></rect><path d="M3 10h18M7 15h4"></path></svg>
+Payments and payouts
+</a>
+<a href="#tax" style="flex: 1 1 200px; display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 8px; text-decoration: none; color: #12261F; font-weight: 500">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"></path><path d="M9 8h6M9 12h6"></path></svg>
+Tax and withholding
+</a>
+<a href="#companies" style="flex: 1 1 200px; display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 8px; text-decoration: none; color: #12261F; font-weight: 500">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5"></path><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14c2.1.9 3.5 3 3.5 6"></path></svg>
+Companies and users
+</a>
+<a href="#categories" style="flex: 1 1 200px; display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 8px; text-decoration: none; color: #12261F; font-weight: 500">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M9 6h11M9 12h11M9 18h11"></path><path d="M4 6h1M4 12h1M4 18h1"></path></svg>
+Categories
+</a>
+<a href="#translations" style="flex: 1 1 200px; display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 8px; text-decoration: none; color: #12261F; font-weight: 500">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.500 5.700 12 3z"></path></svg>
+Translations
+</a>
+<a href="#settings" style="flex: 1 1 200px; display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 8px; text-decoration: none; color: #12261F; font-weight: 500">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"></path><circle cx="16" cy="7" r="2.5"></circle><circle cx="8" cy="17" r="2.5"></circle></svg>
+Settings
+</a>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; padding: 32px; display: flex; flex-direction: column; gap: 24px">
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 28px; line-height: 1.2; letter-spacing: -0.01em">Operations overview</h1>
+<span style="font-size: 15px; color: #51615B">Everything waiting on a decision from your team</span>
+</div>
+<a href="#export" style="background: #FFFFFF; color: #0B5D4E; border: 2px solid #0B5D4E; text-decoration: none; font-weight: 700; padding: 9px 18px; border-radius: 10px">Export report</a>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<div style="flex: 1 1 220px; min-width: 0; background: #FFFFFF; border: 1px solid #DCE3DE; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 14px; color: #51615B">Suppliers awaiting verification</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 30px; line-height: 1.2">12</span>
+<a href="#verification" style="font-size: 14px; font-weight: 600; padding: 8px 0 0">Open queue</a>
+</div>
+<div style="flex: 1 1 220px; min-width: 0; background: #FFFFFF; border: 1px solid #DCE3DE; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 14px; color: #51615B">Listings awaiting review</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 30px; line-height: 1.2">27</span>
+<a href="#listings" style="font-size: 14px; font-weight: 600; padding: 8px 0 0">Open queue</a>
+</div>
+<div style="flex: 1 1 220px; min-width: 0; background: #FFFFFF; border: 1px solid #DCE3DE; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 14px; color: #51615B">Open disputes</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 30px; line-height: 1.2">3</span>
+<a href="#disputes" style="font-size: 14px; font-weight: 600; padding: 8px 0 0">One decision due tomorrow</a>
+</div>
+<div style="flex: 1 1 220px; min-width: 0; background: #FFFFFF; border: 1px solid #DCE3DE; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 14px; color: #51615B">Failed payouts</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 30px; line-height: 1.2">1</span>
+<a href="#payouts" style="font-size: 14px; font-weight: 600; padding: 8px 0 0">Fix bank details</a>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px">
+
+<section id="verification" aria-labelledby="verify-title" style="flex: 1.6 1 560px; min-width: 0; background: #FFFFFF; border: 1px solid #DCE3DE; border-radius: 12px; padding: 20px 24px 12px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; margin-bottom: 8px">
+<h2 id="verify-title" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px; line-height: 1.3">Supplier verification queue</h2>
+<a href="#verification" style="font-size: 15px; font-weight: 600; padding: 11px 0">View all 12</a>
+</div>
+<div style="overflow-x: auto">
+<table style="width: 100%; min-width: 620px; border-collapse: collapse; font-size: 15px">
+<thead>
+<tr>
+<th scope="col" style="text-align: left; font-size: 13px; font-weight: 600; color: #51615B; padding: 10px 12px 10px 0; border-bottom: 1px solid #DCE3DE">Company</th>
+<th scope="col" style="text-align: left; font-size: 13px; font-weight: 600; color: #51615B; padding: 10px 12px; border-bottom: 1px solid #DCE3DE">Documents</th>
+<th scope="col" style="text-align: left; font-size: 13px; font-weight: 600; color: #51615B; padding: 10px 12px; border-bottom: 1px solid #DCE3DE">Tax ID check</th>
+<th scope="col" style="text-align: left; font-size: 13px; font-weight: 600; color: #51615B; padding: 10px 12px; border-bottom: 1px solid #DCE3DE">Waiting</th>
+<th scope="col" style="padding: 10px 0; border-bottom: 1px solid #DCE3DE"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Action</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding: 12px 12px 12px 0; border-bottom: 1px solid #EEF1EF"><span style="display: block; font-weight: 600">Empaques Muestra, S. de R.L.</span><span style="display: block; font-size: 14px; color: #51615B">Monterrey, Nuevo León</span></td>
+<td style="padding: 12px; border-bottom: 1px solid #EEF1EF; white-space: nowrap">4 of 4</td>
+<td style="padding: 12px; border-bottom: 1px solid #EEF1EF"><span style="display: inline-block; white-space: nowrap; background: #E3EEEA; color: #0B5D4E; font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 999px">Matches SAT record</span></td>
+<td style="padding: 12px; border-bottom: 1px solid #EEF1EF; white-space: nowrap">3 days</td>
+<td style="padding: 12px 0; border-bottom: 1px solid #EEF1EF; text-align: right"><a href="#review" style="display: inline-block; white-space: nowrap; background: #FFFFFF; color: #0B5D4E; border: 2px solid #0B5D4E; text-decoration: none; font-weight: 700; padding: 9px 16px; border-radius: 8px">Review</a></td>
+</tr>
+<tr>
+<td style="padding: 12px 12px 12px 0; border-bottom: 1px solid #EEF1EF"><span style="display: block; font-weight: 600">Calzado Demo León, S.A.</span><span style="display: block; font-size: 14px; color: #51615B">León, Guanajuato</span></td>
+<td style="padding: 12px; border-bottom: 1px solid #EEF1EF; white-space: nowrap">4 of 4</td>
+<td style="padding: 12px; border-bottom: 1px solid #EEF1EF"><span style="display: inline-block; white-space: nowrap; background: #E3EEEA; color: #0B5D4E; font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 999px">Matches SAT record</span></td>
+<td style="padding: 12px; border-bottom: 1px solid #EEF1EF; white-space: nowrap">2 days</td>
+<td style="padding: 12px 0; border-bottom: 1px solid #EEF1EF; text-align: right"><a href="#review" style="display: inline-block; white-space: nowrap; background: #FFFFFF; color: #0B5D4E; border: 2px solid #0B5D4E; text-decoration: none; font-weight: 700; padding: 9px 16px; border-radius: 8px">Review</a></td>
+</tr>
+<tr>
+<td style="padding: 12px 12px 12px 0; border-bottom: 1px solid #EEF1EF"><span style="display: block; font-weight: 600">Café Muestra de Altura, S.P.R.</span><span style="display: block; font-size: 14px; color: #51615B">Coatepec, Veracruz</span></td>
+<td style="padding: 12px; border-bottom: 1px solid #EEF1EF; white-space: nowrap">3 of 4</td>
+<td style="padding: 12px; border-bottom: 1px solid #EEF1EF"><span style="display: inline-block; white-space: nowrap; background: #FBE4E1; color: #8E1F14; font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 999px">Name does not match</span></td>
+<td style="padding: 12px; border-bottom: 1px solid #EEF1EF; white-space: nowrap">2 days</td>
+<td style="padding: 12px 0; border-bottom: 1px solid #EEF1EF; text-align: right"><a href="#review" style="display: inline-block; white-space: nowrap; background: #FFFFFF; color: #0B5D4E; border: 2px solid #0B5D4E; text-decoration: none; font-weight: 700; padding: 9px 16px; border-radius: 8px">Review</a></td>
+</tr>
+<tr>
+<td style="padding: 12px 12px 12px 0; border-bottom: 1px solid #EEF1EF"><span style="display: block; font-weight: 600">Autopartes Demo del Bajío, S.A.</span><span style="display: block; font-size: 14px; color: #51615B">Querétaro, Querétaro</span></td>
+<td style="padding: 12px; border-bottom: 1px solid #EEF1EF; white-space: nowrap">4 of 4</td>
+<td style="padding: 12px; border-bottom: 1px solid #EEF1EF"><span style="display: inline-block; white-space: nowrap; background: #E3EEEA; color: #0B5D4E; font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 999px">Matches SAT record</span></td>
+<td style="padding: 12px; border-bottom: 1px solid #EEF1EF; white-space: nowrap">1 day</td>
+<td style="padding: 12px 0; border-bottom: 1px solid #EEF1EF; text-align: right"><a href="#review" style="display: inline-block; white-space: nowrap; background: #FFFFFF; color: #0B5D4E; border: 2px solid #0B5D4E; text-decoration: none; font-weight: 700; padding: 9px 16px; border-radius: 8px">Review</a></td>
+</tr>
+<tr>
+<td style="padding: 12px 12px 12px 0"><span style="display: block; font-weight: 600">Muebles Muestra Jalisco, S.A.</span><span style="display: block; font-size: 14px; color: #51615B">Guadalajara, Jalisco</span></td>
+<td style="padding: 12px; white-space: nowrap">2 of 4</td>
+<td style="padding: 12px"><span style="display: inline-block; white-space: nowrap; background: #EEF1EF; color: #3D4A45; font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 999px">Not checked yet</span></td>
+<td style="padding: 12px; white-space: nowrap">5 hours</td>
+<td style="padding: 12px 0; text-align: right"><a href="#review" style="display: inline-block; white-space: nowrap; background: #FFFFFF; color: #0B5D4E; border: 2px solid #0B5D4E; text-decoration: none; font-weight: 700; padding: 9px 16px; border-radius: 8px">Review</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="disputes" aria-labelledby="disputes-title" style="flex: 1 1 340px; min-width: 0; background: #FFFFFF; border: 1px solid #DCE3DE; border-radius: 12px; padding: 20px 24px 8px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px">
+<h2 id="disputes-title" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px; line-height: 1.3">Open disputes</h2>
+<span style="font-size: 14px; color: #51615B; padding: 11px 0">Amounts in MXN</span>
+</div>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column">
+<li style="border-bottom: 1px solid #EEF1EF">
+<a href="#case" style="display: flex; flex-direction: column; gap: 2px; padding: 14px 0; text-decoration: none; color: #12261F">
+<span style="display: flex; justify-content: space-between; gap: 16px; font-weight: 700"><span style="color: #0B5D4E">Order 1039</span><span style="white-space: nowrap">$48,200.00</span></span>
+<span style="font-size: 15px">Buyer reports 40 pieces missing</span>
+<span style="font-size: 14px; color: #51615B">Opened 2 days ago. Supplier has replied.</span>
+</a>
+</li>
+<li style="border-bottom: 1px solid #EEF1EF">
+<a href="#case" style="display: flex; flex-direction: column; gap: 2px; padding: 14px 0; text-decoration: none; color: #12261F">
+<span style="display: flex; justify-content: space-between; gap: 16px; font-weight: 700"><span style="color: #0B5D4E">Order 1031</span><span style="white-space: nowrap">$17,650.00</span></span>
+<span style="font-size: 15px">Print color differs from the approved sample</span>
+<span style="font-size: 14px; color: #51615B">Opened 4 days ago. Waiting for photos from the buyer.</span>
+</a>
+</li>
+<li>
+<a href="#case" style="display: flex; flex-direction: column; gap: 2px; padding: 14px 0; text-decoration: none; color: #12261F">
+<span style="display: flex; justify-content: space-between; gap: 16px; font-weight: 700"><span style="color: #0B5D4E">Order 1026</span><span style="white-space: nowrap">$92,000.00</span></span>
+<span style="font-size: 15px">Delivery arrived 9 days late</span>
+<span style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 14px; color: #51615B">Opened 6 days ago.<span style="background: #FFF3CC; color: #6B4A00; font-size: 13px; font-weight: 600; padding: 2px 10px; border-radius: 999px">Decision due tomorrow</span></span>
+</a>
+</li>
+</ul>
+</section>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px">
+
+<section id="tax" aria-labelledby="tax-title" style="flex: 1 1 360px; min-width: 0; background: #FFFFFF; border: 1px solid #DCE3DE; border-radius: 12px; padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<h2 id="tax-title" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px; line-height: 1.3">Tax withholding, November</h2>
+<span style="font-size: 14px; color: #51615B">Held back from supplier payouts and owed to SAT</span>
+</div>
+<dl style="margin: 0; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
+<div style="display: flex; justify-content: space-between; gap: 16px">
+<dt>VAT withheld</dt>
+<dd style="margin: 0; white-space: nowrap">$412,300.00</dd>
+</div>
+<div style="display: flex; justify-content: space-between; gap: 16px">
+<dt>Income tax withheld</dt>
+<dd style="margin: 0; white-space: nowrap">$128,840.00</dd>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-top: 1px solid #DCE3DE; padding-top: 12px; font-weight: 700">
+<dt>Total to remit (MXN)</dt>
+<dd style="margin: 0; white-space: nowrap; font-family: 'Space Grotesk', sans-serif; font-size: 22px">$541,140.00</dd>
+</div>
+</dl>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; font-size: 14px">
+<li style="display: flex; gap: 10px">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B4A00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M12 3l10 17H2L12 3z"></path><path d="M12 10v4M12 17.5v.5"></path></svg>
+<span>212 of 214 withholding certificates issued. <a href="#tax" style="font-weight: 600">Retry the 2 that failed</a></span>
+</li>
+<li style="display: flex; gap: 10px">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B4A00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M12 3l10 17H2L12 3z"></path><path d="M12 10v4M12 17.5v.5"></path></svg>
+<span>4 suppliers have no tax ID on file, so the highest withholding rate applies to them. <a href="#companies" style="font-weight: 600">See suppliers</a></span>
+</li>
+</ul>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; border-top: 1px solid #DCE3DE; padding-top: 16px">
+<span style="font-size: 14px; color: #51615B">Remit to SAT by [due date]</span>
+<a href="#tax" style="background: #0B5D4E; color: #FFFFFF; text-decoration: none; font-weight: 700; padding: 11px 18px; border-radius: 10px">Download SAT report</a>
+</div>
+</section>
+
+<section id="listings" aria-labelledby="listings-title" style="flex: 1.6 1 520px; min-width: 0; background: #FFFFFF; border: 1px solid #DCE3DE; border-radius: 12px; padding: 20px 24px 12px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; margin-bottom: 8px">
+<h2 id="listings-title" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px; line-height: 1.3">Listings awaiting review</h2>
+<a href="#listings" style="font-size: 15px; font-weight: 600; padding: 11px 0">View all 27</a>
+</div>
+<div style="overflow-x: auto">
+<table style="width: 100%; min-width: 600px; border-collapse: collapse; font-size: 15px">
+<thead>
+<tr>
+<th scope="col" style="text-align: left; font-size: 13px; font-weight: 600; color: #51615B; padding: 10px 12px 10px 0; border-bottom: 1px solid #DCE3DE">Product</th>
+<th scope="col" style="text-align: left; font-size: 13px; font-weight: 600; color: #51615B; padding: 10px 12px; border-bottom: 1px solid #DCE3DE">Why it was flagged</th>
+<th scope="col" style="padding: 10px 0; border-bottom: 1px solid #DCE3DE"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Action</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding: 12px 12px 12px 0; border-bottom: 1px solid #EEF1EF"><span style="display: block; font-weight: 600">Steel-toe leather work boot</span><span style="display: block; font-size: 14px; color: #51615B">Botas Ejemplo del Centro</span></td>
+<td style="padding: 12px; border-bottom: 1px solid #EEF1EF">No English description yet</td>
+<td style="padding: 12px 0; border-bottom: 1px solid #EEF1EF; text-align: right"><a href="#review" style="display: inline-block; white-space: nowrap; background: #FFFFFF; color: #0B5D4E; border: 2px solid #0B5D4E; text-decoration: none; font-weight: 700; padding: 9px 16px; border-radius: 8px">Review</a></td>
+</tr>
+<tr>
+<td style="padding: 12px 12px 12px 0; border-bottom: 1px solid #EEF1EF"><span style="display: block; font-weight: 600">Agave syrup, 20 L drum</span><span style="display: block; font-size: 14px; color: #51615B">Dulces Muestra de Jalisco</span></td>
+<td style="padding: 12px; border-bottom: 1px solid #EEF1EF">Food category needs a health permit on file</td>
+<td style="padding: 12px 0; border-bottom: 1px solid #EEF1EF; text-align: right"><a href="#review" style="display: inline-block; white-space: nowrap; background: #FFFFFF; color: #0B5D4E; border: 2px solid #0B5D4E; text-decoration: none; font-weight: 700; padding: 9px 16px; border-radius: 8px">Review</a></td>
+</tr>
+<tr>
+<td style="padding: 12px 12px 12px 0; border-bottom: 1px solid #EEF1EF"><span style="display: block; font-weight: 600">Ceramic brake pads, set of 4</span><span style="display: block; font-size: 14px; color: #51615B">Frenos Demo del Norte</span></td>
+<td style="padding: 12px; border-bottom: 1px solid #EEF1EF">Possible duplicate of another listing</td>
+<td style="padding: 12px 0; border-bottom: 1px solid #EEF1EF; text-align: right"><a href="#review" style="display: inline-block; white-space: nowrap; background: #FFFFFF; color: #0B5D4E; border: 2px solid #0B5D4E; text-decoration: none; font-weight: 700; padding: 9px 16px; border-radius: 8px">Review</a></td>
+</tr>
+<tr>
+<td style="padding: 12px 12px 12px 0"><span style="display: block; font-weight: 600">Printed corrugated box</span><span style="display: block; font-size: 14px; color: #51615B">Cartón Ejemplo Regio</span></td>
+<td style="padding: 12px">Photos are below the minimum size</td>
+<td style="padding: 12px 0; text-align: right"><a href="#review" style="display: inline-block; white-space: nowrap; background: #FFFFFF; color: #0B5D4E; border: 2px solid #0B5D4E; text-decoration: none; font-weight: 700; padding: 9px 16px; border-radius: 8px">Review</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1400}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
