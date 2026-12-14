@@ -24,11 +24,11 @@ alter table orders           enable row level security;
 alter table order_items      enable row level security;
 alter table reservations     enable row level security;
 alter table ledger_entries   enable row level security;
-alter table stripe_events    enable row level security;
+alter table payment_events    enable row level security;
 alter table platform_settings enable row level security;
 
 -- Companies: anyone may see a supplier's public profile; members see their own company.
--- Sensitive columns (tax_id, stripe_account_id) are hidden from the browser entirely.
+-- Sensitive columns (tax_id, payout_account_id) are hidden from the browser entirely.
 create policy "public supplier profiles and own company" on companies for select
   using (kind in ('supplier', 'both') or is_member(id));
 
@@ -82,5 +82,5 @@ create policy "parties see their order items" on order_items for select
   using (exists (select 1 from orders o where o.id = order_id
                  and (is_member(o.buyer_company_id) or is_member(o.supplier_company_id))));
 
--- reservations, ledger_entries, stripe_events, platform_settings: no browser access at all
+-- reservations, ledger_entries, payment_events, platform_settings: no browser access at all
 -- (RLS is on and there are no policies, so only the server can read them).

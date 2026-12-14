@@ -211,8 +211,10 @@ begin
 end;
 $$;
 
--- Runs every minute (see the scheduling migration). Skips orders another process is
--- already handling, so it never blocks a payment confirmation.
+-- Runs every minute (see the scheduling migration). Releases a batch of expired holds.
+-- To never deadlock with checkouts and payments running at the same moment, it takes its
+-- locks in the same order they do: first the orders (skipping any another process is
+-- already handling), then ALL the stock rows involved, sorted, in one statement.
 create or replace function release_expired_holds()
 returns integer
 language plpgsql
@@ -220,16 +222,29 @@ security definer
 set search_path = public
 as $$
 declare
+  v_ids uuid[];
   v_id uuid;
   v_count integer := 0;
 begin
-  for v_id in
+  select array_agg(id order by id) into v_ids from (
     select id from orders
     where status = 'pending_payment' and hold_expires_at < now()
-    order by hold_expires_at
+    order by id
     limit 500
     for update skip locked
-  loop
+  ) batch;
+  if v_ids is null then
+    return 0;
+  end if;
+
+  perform 1 from stock_levels s
+  where (s.variant_id, s.warehouse_id) in (
+    select r.variant_id, r.warehouse_id from reservations r
+    where r.order_id = any (v_ids) and r.status = 'active')
+  order by s.variant_id, s.warehouse_id
+  for update;
+
+  foreach v_id in array v_ids loop
     if release_order_hold(v_id) then
       v_count := v_count + 1;
     end if;
@@ -239,13 +254,13 @@ end;
 $$;
 
 -- ---------------------------------------------------------------------------
--- Stripe says the buyer paid. Turn the hold into a sale. Safe to call twice.
+-- The payment provider says the buyer paid. Turn the hold into a sale. Safe to call twice.
 -- Returns the order's status afterwards. 'refund_required' means the money arrived
 -- after the hold had already expired, so the server must refund it.
 -- ---------------------------------------------------------------------------
 create or replace function confirm_payment(
   p_order_id uuid,
-  p_payment_intent_id text,
+  p_provider_payment_id text,
   p_amount_cents integer,
   p_currency text default 'usd'
 ) returns order_status
@@ -261,25 +276,25 @@ begin
   if not found then
     raise exception 'order_not_found';
   end if;
-  if o.stripe_payment_intent_id is not null and o.stripe_payment_intent_id <> p_payment_intent_id then
-    raise exception 'payment_intent_mismatch';
+  if o.provider_payment_id is not null and o.provider_payment_id <> p_provider_payment_id then
+    raise exception 'payment_id_mismatch';
   end if;
   if p_amount_cents <> o.total_cents or lower(p_currency) <> o.currency then
     raise exception 'amount_mismatch'
       using detail = json_build_object('expected', o.total_cents, 'received', p_amount_cents)::text;
   end if;
 
-  -- Already handled (Stripe sometimes sends the same event twice).
+  -- Already handled (providers sometimes send the same event twice).
   if o.status not in ('pending_payment', 'cancelled') then
     return o.status;
   end if;
 
-  insert into ledger_entries (order_id, kind, amount_cents, currency, stripe_object_id)
-  values (o.id, 'charge', p_amount_cents, o.currency, p_payment_intent_id)
+  insert into ledger_entries (order_id, kind, amount_cents, currency, provider_ref)
+  values (o.id, 'charge', p_amount_cents, o.currency, p_provider_payment_id)
   on conflict do nothing;
 
   if o.status = 'cancelled' then
-    update orders set status = 'refund_required', stripe_payment_intent_id = p_payment_intent_id,
+    update orders set status = 'refund_required', provider_payment_id = p_provider_payment_id,
                       updated_at = now()
      where id = o.id;
     return 'refund_required';
@@ -298,11 +313,11 @@ begin
     update reservations set status = 'converted' where id = r.id;
   end loop;
 
-  insert into ledger_entries (order_id, kind, amount_cents, currency, stripe_object_id)
-  values (o.id, 'platform_fee', o.platform_fee_cents, o.currency, p_payment_intent_id)
+  insert into ledger_entries (order_id, kind, amount_cents, currency, provider_ref)
+  values (o.id, 'platform_fee', o.platform_fee_cents, o.currency, p_provider_payment_id)
   on conflict do nothing;
 
-  update orders set status = 'paid', stripe_payment_intent_id = p_payment_intent_id,
+  update orders set status = 'paid', provider_payment_id = p_provider_payment_id,
                     hold_expires_at = null, updated_at = now()
    where id = o.id;
   return 'paid';
@@ -355,7 +370,7 @@ as $$
   from orders o where o.id = p_order_id;
 $$;
 
--- The server created a Stripe transfer to the supplier; record it and close the order.
+-- The server created a transfer to the supplier; record it and close the order.
 create or replace function record_transfer(p_order_id uuid, p_transfer_id text, p_amount_cents integer)
 returns order_status
 language plpgsql security definer set search_path = public
@@ -369,7 +384,7 @@ begin
   if o.status <> 'delivered' then
     raise exception 'order_not_delivered';
   end if;
-  insert into ledger_entries (order_id, kind, amount_cents, currency, stripe_object_id)
+  insert into ledger_entries (order_id, kind, amount_cents, currency, provider_ref)
   values (o.id, 'transfer', -p_amount_cents, o.currency, p_transfer_id)
   on conflict do nothing;
   update orders set status = 'completed', updated_at = now() where id = o.id;
@@ -378,7 +393,7 @@ end;
 $$;
 
 -- ---------------------------------------------------------------------------
--- Refunds. Safe to call twice for the same Stripe refund.
+-- Refunds. Safe to call twice for the same refund.
 -- p_restock: put the items back on the shelf (only for a full refund of returned goods).
 -- ---------------------------------------------------------------------------
 create or replace function record_refund(
@@ -400,7 +415,7 @@ begin
     raise exception 'order_not_found';
   end if;
 
-  insert into ledger_entries (order_id, kind, amount_cents, currency, stripe_object_id)
+  insert into ledger_entries (order_id, kind, amount_cents, currency, provider_ref)
   values (o.id, 'refund', -abs(p_amount_cents), o.currency, p_refund_id)
   on conflict do nothing;
   get diagnostics v_inserted = row_count;

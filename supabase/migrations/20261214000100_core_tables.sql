@@ -21,8 +21,8 @@ create table companies (
   country char(2) not null default 'US',          -- ISO country code
   tax_id text,                                     -- EIN or local equivalent
   verification verification_status not null default 'pending',
-  -- Stripe Connect: the supplier's own Stripe account that receives payouts.
-  stripe_account_id text unique,
+  -- The supplier's account at the payment provider (for Stripe: their Connect account id).
+  payout_account_id text unique,
   payouts_enabled boolean not null default false,
   created_at timestamptz not null default now()
 );
@@ -138,7 +138,7 @@ create index on stock_movements (order_id);
 -- ---------------------------------------------------------------------------
 
 create type order_status as enum (
-  'pending_payment',  -- stock is held, waiting for Stripe
+  'pending_payment',  -- stock is held, waiting for the payment
   'paid',             -- money received and held by the platform
   'shipped',
   'delivered',        -- buyer confirmed (or auto-confirmed)
@@ -162,7 +162,10 @@ create table orders (
   hold_expires_at timestamptz,
   -- Same key sent twice (double click, retry) returns the same order instead of a second one.
   idempotency_key text not null unique,
-  stripe_payment_intent_id text unique,
+  -- Which payment provider handled this order, and its id for the payment there.
+  -- Kept generic so the provider can be swapped (see lib/payments).
+  payment_provider text not null default 'stripe',
+  provider_payment_id text unique,
   created_by uuid references auth.users(id),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
@@ -207,28 +210,29 @@ create index on reservations (status, expires_at);
 create type ledger_kind as enum (
   'charge',            -- buyer paid (positive)
   'refund',            -- money returned to buyer (negative)
-  'transfer',          -- supplier's share sent to their Stripe account (negative)
+  'transfer',          -- supplier's share sent to their payout account (negative)
   'transfer_reversal', -- supplier's share pulled back (positive)
   'platform_fee'       -- informational: our cut of this order
 );
 
--- Our own record of every money movement. It should always match Stripe.
--- stripe_object_id is unique so the same Stripe event can never be booked twice.
+-- Our own record of every money movement. It should always match the payment provider.
+-- provider_ref (the provider's id for the charge, transfer or refund) is unique per kind,
+-- so the same event can never be booked twice.
 create table ledger_entries (
   id bigint generated always as identity primary key,
   order_id uuid not null references orders(id),
   kind ledger_kind not null,
   amount_cents integer not null,
   currency char(3) not null default 'usd',
-  stripe_object_id text,
+  provider_ref text,
   created_at timestamptz not null default now(),
-  unique (kind, stripe_object_id)
+  unique (kind, provider_ref)
 );
 create index on ledger_entries (order_id);
 
--- Every Stripe webhook we've received, so a repeated delivery is ignored.
-create table stripe_events (
-  id text primary key,          -- Stripe's event id (evt_...)
+-- Every webhook event received from the payment provider, so a repeated delivery is ignored.
+create table payment_events (
+  id text primary key,          -- provider-prefixed event id, e.g. stripe:evt_...
   type text not null,
   received_at timestamptz not null default now(),
   processed_at timestamptz
