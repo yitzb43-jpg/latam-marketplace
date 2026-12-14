@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How the money moves</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#0B5D4E}a:hover{color:#084638}
+</style>
+</helmet>
+<div style="background: #FFFFFF; font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 24px; color: #12261F; padding: 64px 24px">
+<div style="max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px">
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 14px; font-weight: 600; color: #0B5D4E; letter-spacing: 0.04em; text-transform: uppercase">Build plan · 2 of 3</div>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px; line-height: 48px; font-weight: 700; letter-spacing: -0.01em">How the money moves</h1>
+<p style="margin: 0; max-width: 860px; color: #51615B; font-size: 18px; line-height: 28px">Recommended: Stripe Connect. Buyers pay you, Stripe holds the money, and suppliers are paid after the order is delivered. Stripe checks each supplier's identity and files their tax forms (1099s).</p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px; line-height: 32px; font-weight: 700">One order, start to finish</h2>
+<div style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px">
+<div style="flex: 1 1 200px; background: #F4F6F3; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 6px"><b>Buyer pays</b><span style="font-size: 14px; line-height: 22px; color: #51615B">Card or bank (ACH) on your checkout page.</span></div>
+<div aria-hidden="true" style="display: flex; align-items: center; color: #3D4A45"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></div>
+<div style="flex: 1 1 200px; background: #F4F6F3; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 6px"><b>Money held</b><span style="font-size: 14px; line-height: 22px; color: #51615B">Sits in your platform's Stripe balance. Order marked paid.</span></div>
+<div aria-hidden="true" style="display: flex; align-items: center; color: #3D4A45"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></div>
+<div style="flex: 1 1 200px; background: #F4F6F3; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 6px"><b>Supplier ships</b><span style="font-size: 14px; line-height: 22px; color: #51615B">Buyer confirms delivery, or it auto-confirms after a set number of days.</span></div>
+<div aria-hidden="true" style="display: flex; align-items: center; color: #3D4A45"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></div>
+<div style="flex: 1 1 200px; background: #E3EEEA; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 6px"><b>Supplier's share sent</b><span style="font-size: 14px; line-height: 22px; color: #3D4A45">Order total minus your fee goes to their Stripe account.</span></div>
+<div aria-hidden="true" style="display: flex; align-items: center; color: #3D4A45"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></div>
+<div style="flex: 1 1 200px; background: #E3EEEA; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 6px"><b>Bank payout</b><span style="font-size: 14px; line-height: 22px; color: #3D4A45">Stripe deposits it in the supplier's bank on their schedule.</span></div>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px">
+<div style="border: 1px solid #B9C4BE; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 700">Example: a $1,000 card order</h3>
+<span style="font-size: 14px; line-height: 22px; color: #51615B">With an example 8% platform fee. Stripe's US prices as of Dec 2026.</span>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 24px; font-size: 15px; line-height: 23px">
+<span>Buyer pays</span><b style="text-align: right">$1,000.00</b>
+<span>Your fee (8%)</span><span style="text-align: right">$80.00</span>
+<span>Sent to supplier</span><span style="text-align: right">$920.00</span>
+<span style="color: #51615B">Card processing (2.9% + 30¢), you pay</span><span style="text-align: right; color: #8A3B12">−$29.30</span>
+<span style="color: #51615B">Payout fee (0.25% + 25¢ of $920), you pay</span><span style="text-align: right; color: #8A3B12">−$2.55</span>
+<span style="border-top: 1px solid #B9C4BE; padding-top: 8px; font-weight: 700">You keep</span><b style="border-top: 1px solid #B9C4BE; padding-top: 8px; text-align: right">$48.15</b>
+</div>
+<span style="font-size: 13px; line-height: 20px; color: #51615B">Plus $2 per month for each supplier who got paid that month. Bank (ACH) payments cost much less than cards for big B2B orders.</span>
+</div>
+<div style="border: 1px solid #B9C4BE; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 700">Rules that keep the money right</h3>
+<div style="display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 23px">
+<div><b>Stripe tells us, the browser doesn't.</b> An order only becomes paid when Stripe's server sends us a signed message (a webhook).</div>
+<div><b>Charge once, even if clicked twice.</b> Every payment request carries a unique key, so a retry never double-charges.</div>
+<div><b>A ledger for every cent.</b> Each charge, fee, transfer and refund is a line in our own money log that must match Stripe.</div>
+<div><b>Refunds.</b> Before the supplier is paid: refund from the held money. After: pull back the supplier's share, then refund.</div>
+<div><b>Disputes.</b> A chargeback freezes that order's payout until it's settled.</div>
+</div>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px; line-height: 32px; font-weight: 700">Why Stripe Connect</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+<div style="background: #F4F6F3; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 6px"><b>Built for marketplaces</b><span style="font-size: 14px; line-height: 22px; color: #51615B">Splitting a payment between you and a supplier, and holding it until delivery, is what Connect is for.</span></div>
+<div style="background: #F4F6F3; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 6px"><b>Less legal work for you</b><span style="font-size: 14px; line-height: 22px; color: #51615B">Stripe runs identity checks on suppliers and handles their 1099 tax forms.</span></div>
+<div style="background: #F4F6F3; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 6px"><b>Works with every option</b><span style="font-size: 14px; line-height: 22px; color: #51615B">The no-code and the coded paths both plug into it, so switching later doesn't change payments.</span></div>
+</div>
+</div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1300}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

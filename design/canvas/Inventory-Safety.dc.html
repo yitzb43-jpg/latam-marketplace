@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stock safety: never oversell</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#0B5D4E}a:hover{color:#084638}
+</style>
+</helmet>
+<div style="background: #FFFFFF; font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 24px; color: #12261F; padding: 64px 24px">
+<div style="max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px">
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 14px; font-weight: 600; color: #0B5D4E; letter-spacing: 0.04em; text-transform: uppercase">Build plan · 1 of 3</div>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px; line-height: 48px; font-weight: 700; letter-spacing: -0.01em">Never sell what you don't have</h1>
+<p style="margin: 0; max-width: 820px; color: #51615B; font-size: 18px; line-height: 28px">How the database keeps count of stock, and how checkout is wrapped in one all-or-nothing step so two buyers can never grab the same last item.</p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px; line-height: 32px; font-weight: 700">What the database keeps for stock</h2>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
+<div style="background: #F4F6F3; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 6px"><b>Product option</b><span style="font-size: 14px; line-height: 22px; color: #51615B">One sellable version of a product, like "Coffee, 5 lb bag". Has its own code (SKU) and price.</span></div>
+<div style="background: #F4F6F3; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 6px"><b>Stock level</b><span style="font-size: 14px; line-height: 22px; color: #51615B">Per warehouse: on hand, and held for open checkouts. Available = on hand minus held.</span></div>
+<div style="background: #F4F6F3; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 6px"><b>Hold (reservation)</b><span style="font-size: 14px; line-height: 22px; color: #51615B">Stock set aside for one checkout: which order, how many, and when the hold runs out.</span></div>
+<div style="background: #F4F6F3; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 6px"><b>Stock history</b><span style="font-size: 14px; line-height: 22px; color: #51615B">Every plus or minus, with the reason (sale, restock, return, count fix), who did it and when. Never edited, only added to.</span></div>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px; line-height: 32px; font-weight: 700">Checkout, wrapped in one transaction</h2>
+<p style="margin: 0; color: #51615B">A transaction is a bundle of database changes that is saved all together or not at all. If anything goes wrong in the middle, nothing is saved.</p>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px">
+<div style="background: #E3EEEA; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 28px; line-height: 32px; font-weight: 700; color: #0B5D4E">1</span><b>Open the bundle</b><span style="font-size: 14px; line-height: 22px; color: #3D4A45">Start a database transaction.</span></div>
+<div style="background: #E3EEEA; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 28px; line-height: 32px; font-weight: 700; color: #0B5D4E">2</span><b>Lock the stock row</b><span style="font-size: 14px; line-height: 22px; color: #3D4A45">Anyone else buying this item waits a split second until we finish.</span></div>
+<div style="background: #E3EEEA; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 28px; line-height: 32px; font-weight: 700; color: #0B5D4E">3</span><b>Check what's available</b><span style="font-size: 14px; line-height: 22px; color: #3D4A45">Not enough? Stop, save nothing, show "Only 3 left".</span></div>
+<div style="background: #E3EEEA; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 28px; line-height: 32px; font-weight: 700; color: #0B5D4E">4</span><b>Hold and create order</b><span style="font-size: 14px; line-height: 22px; color: #3D4A45">Add the hold, create the order as "waiting for payment", write the history line.</span></div>
+<div style="background: #E3EEEA; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 28px; line-height: 32px; font-weight: 700; color: #0B5D4E">5</span><b>Save it all</b><span style="font-size: 14px; line-height: 22px; color: #3D4A45">Commit. The lock lifts and the next buyer sees the new count.</span></div>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px">
+<div style="border: 1px solid #B9C4BE; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<h3 style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 700">Two buyers, one last bag</h3>
+<div style="display: grid; grid-template-columns: 72px minmax(0, 1fr) minmax(0, 1fr); gap: 8px 16px; font-size: 14px; line-height: 22px">
+<span style="color: #51615B; font-weight: 600">Time</span><b>Buyer A</b><b>Buyer B</b>
+<span style="color: #51615B">0.000 s</span><span>Locks the row, sees 1 available</span><span>Tries to lock, waits</span>
+<span style="color: #51615B">0.004 s</span><span>Holds 1, order created, saved</span><span>Still waiting</span>
+<span style="color: #51615B">0.005 s</span><span style="color: #0B5D4E; font-weight: 600">Goes on to pay</span><span>Gets the lock, sees 0 available</span>
+<span style="color: #51615B">0.006 s</span><span></span><span style="color: #8A3B12; font-weight: 600">Sees "Just sold out"</span>
+</div>
+</div>
+<div style="border: 1px solid #B9C4BE; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 700">After checkout</h3>
+<div style="display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 23px">
+<div><b>Payment confirmed by Stripe:</b> the hold turns into a sale and on-hand stock goes down.</div>
+<div><b>Payment fails, or 15 minutes pass:</b> the hold is released on its own and the item is back on sale.</div>
+<div><b>Return or refund:</b> stock goes back up, with a history line saying why.</div>
+<div><b>Safety net:</b> a database rule says available stock can never go below zero, so even a bug can't oversell.</div>
+</div>
+</div>
+</div>
+
+<div style="background: #FFF3CC; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 6px">
+<b>For a developer later</b>
+<span style="font-size: 15px; line-height: 23px; color: #3D4A45">Postgres transaction with SELECT … FOR UPDATE on the stock-level row, a CHECK (on_hand - reserved &gt;= 0) constraint, an append-only stock_movements table, and a scheduled job that expires holds. Payment status only changes from Stripe webhooks, never from the browser.</span>
+</div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

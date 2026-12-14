@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>What to build with and where it lives</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#0B5D4E}a:hover{color:#084638}
+</style>
+</helmet>
+<div style="background: #FFFFFF; font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 24px; color: #12261F; padding: 64px 24px">
+<div style="max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px">
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 14px; font-weight: 600; color: #0B5D4E; letter-spacing: 0.04em; text-transform: uppercase">Build plan · 3 of 3</div>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px; line-height: 48px; font-weight: 700; letter-spacing: -0.01em">What to build with, and where it lives</h1>
+<p style="margin: 0; max-width: 860px; color: #51615B; font-size: 18px; line-height: 28px">Three ways to build, from no code to fully custom. All three use Stripe for payments. Prices are list prices as of Dec 2026.</p>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px">
+<div style="border: 1px solid #B9C4BE; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 13px; font-weight: 600; color: #51615B; text-transform: uppercase; letter-spacing: 0.04em">No code</span>
+<h3 style="margin: 0; font-size: 22px; line-height: 30px; font-weight: 700">Sharetribe</h3>
+<span style="font-size: 15px; line-height: 23px; color: #3D4A45">A ready-made marketplace you set up with clicks. Payments through Stripe are built in.</span>
+<div style="font-size: 14px; line-height: 22px"><b>Cost:</b> $39/mo while testing. Going live: $139/mo, or $259/mo if a developer adds custom code.</div>
+<div style="font-size: 14px; line-height: 22px"><b>Good:</b> fastest to a working site.</div>
+<div style="font-size: 14px; line-height: 22px"><b>Watch out:</b> quotes, volume pricing and B2B rules are hard to fit. Your site lives on their platform.</div>
+</div>
+<div style="border: 2px solid #0B5D4E; border-radius: 16px; padding: 23px; display: flex; flex-direction: column; gap: 12px; background: #F4F9F7">
+<span style="align-self: flex-start; font-size: 13px; font-weight: 700; color: #FFFFFF; background: #0B5D4E; border-radius: 999px; padding: 2px 12px">Recommended</span>
+<span style="font-size: 13px; font-weight: 600; color: #51615B; text-transform: uppercase; letter-spacing: 0.04em">Low code, with AI help</span>
+<h3 style="margin: 0; font-size: 22px; line-height: 30px; font-weight: 700">Next.js + Supabase + Stripe, on Vercel</h3>
+<span style="font-size: 15px; line-height: 23px; color: #3D4A45">You build with Claude writing most of the code; it's saved in your GitHub repo.</span>
+<div style="font-size: 14px; line-height: 22px"><b>Cost:</b> $0 while building. About $45/mo at launch (Supabase Pro $25 + Vercel Pro $20), plus Stripe's per-sale fees.</div>
+<div style="font-size: 14px; line-height: 22px"><b>Good:</b> you own everything. Any web developer knows these tools. A real database with the stock-safety rules on board 1.</div>
+<div style="font-size: 14px; line-height: 22px"><b>Watch out:</b> you'll be reading code and running commands, with help.</div>
+</div>
+<div style="border: 1px solid #B9C4BE; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 13px; font-weight: 600; color: #51615B; text-transform: uppercase; letter-spacing: 0.04em">Full custom</span>
+<h3 style="margin: 0; font-size: 22px; line-height: 30px; font-weight: 700">Medusa commerce engine</h3>
+<span style="font-size: 15px; line-height: 23px; color: #3D4A45">The plan on the System design page. A full commerce back end with stock tracking built in.</span>
+<div style="font-size: 14px; line-height: 22px"><b>Cost:</b> Medusa Cloud from $29/mo to build, $99/mo with background jobs, plus the storefront.</div>
+<div style="font-size: 14px; line-height: 22px"><b>Good:</b> most features out of the box, scales furthest.</div>
+<div style="font-size: 14px; line-height: 22px"><b>Watch out:</b> needs a developer from day one.</div>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px; line-height: 32px; font-weight: 700">Where the recommended setup lives</h2>
+<div style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px">
+<div style="flex: 1 1 180px; background: #FFF3CC; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 6px"><b>Your domain</b><span style="font-size: 14px; line-height: 22px; color: #51615B">Stays where you bought it. We only change two address records (DNS).</span></div>
+<div aria-hidden="true" style="display: flex; align-items: center; color: #3D4A45"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></div>
+<div style="flex: 1 1 180px; background: #E3EEEA; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 6px"><b>Vercel</b><span style="font-size: 14px; line-height: 22px; color: #3D4A45">Runs the website and its server code. Each GitHub change goes live on its own.</span></div>
+<div aria-hidden="true" style="display: flex; align-items: center; color: #3D4A45"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></div>
+<div style="flex: 1 1 180px; background: #E3EEEA; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 6px"><b>Supabase</b><span style="font-size: 14px; line-height: 22px; color: #3D4A45">The database (Postgres), logins, and photo and document storage.</span></div>
+<div aria-hidden="true" style="display: flex; align-items: center; color: #3D4A45"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></div>
+<div style="flex: 1 1 180px; background: #E3EEEA; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 6px"><b>Stripe Connect</b><span style="font-size: 14px; line-height: 22px; color: #3D4A45">Payments, supplier payouts and tax forms.</span></div>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+<div style="background: #F4F6F3; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 6px"><b>Stage 1: Clickable prototype</b><span style="font-size: 14px; line-height: 22px; color: #51615B">Investor demo from these designs. Free on Vercel's hobby plan.</span></div>
+<div style="background: #F4F6F3; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 6px"><b>Stage 2: Working MVP</b><span style="font-size: 14px; line-height: 22px; color: #51615B">Real logins, products, stock and Stripe in test mode. Still $0 on free plans.</span></div>
+<div style="background: #F4F6F3; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 6px"><b>Stage 3: Launch</b><span style="font-size: 14px; line-height: 22px; color: #51615B">Paid plans (about $45/mo), your domain pointed at Vercel, Stripe switched to live.</span></div>
+</div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1260}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
