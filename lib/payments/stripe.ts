@@ -36,7 +36,7 @@ export class StripeProvider implements PaymentProvider {
       },
       { idempotencyKey },
     );
-    return { refundId: refund.id };
+    return { refundId: refund.id, completed: refund.status === "succeeded" };
   }
 
   async payOutSupplier({ orderId, payoutAccountId, providerPaymentId, amountCents, currency, idempotencyKey }: Parameters<PaymentProvider["payOutSupplier"]>[0]) {
@@ -67,6 +67,9 @@ export class StripeProvider implements PaymentProvider {
           business_type: "company",
           company: { name: legalName },
           capabilities: { transfers: { requested: true } },
+          // Suppliers outside the US are paid through Stripe's cross-border payouts, which use
+          // the "recipient" agreement. Confirm each country with Stripe before launch.
+          ...(country === "US" ? {} : { tos_acceptance: { service_agreement: "recipient" } }),
           metadata: { company_id: companyId },
         },
         { idempotencyKey: `connect-account-${companyId}` },
@@ -103,10 +106,15 @@ export class StripeProvider implements PaymentProvider {
           currency: pi.currency,
         };
       }
+      case "payment_intent.processing": {
+        const orderId = event.data.object.metadata.order_id;
+        return orderId ? { eventId, type: "payment_processing", orderId } : { eventId, type: "ignored" };
+      }
       case "payment_intent.payment_failed":
       case "payment_intent.canceled": {
         const orderId = event.data.object.metadata.order_id;
-        return orderId ? { eventId, type: "payment_failed", orderId } : { eventId, type: "ignored" };
+        const final = event.type === "payment_intent.canceled";
+        return orderId ? { eventId, type: "payment_failed", orderId, final } : { eventId, type: "ignored" };
       }
       case "refund.created":
       case "refund.updated": {

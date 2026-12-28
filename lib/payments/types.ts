@@ -26,7 +26,11 @@ export interface PaymentProvider {
     restock: boolean;
     reason: string;
     idempotencyKey: string;
-  }): Promise<{ refundId: string }>;
+  }): Promise<{
+    refundId: string;
+    /** True when the money is already on its way back; false when the webhook will say so later. */
+    completed: boolean;
+  }>;
 
   /** Send the supplier their share of a delivered order. */
   payOutSupplier(input: Money & {
@@ -56,7 +60,10 @@ export interface PaymentProvider {
 // The provider-neutral events the app reacts to.
 export type PaymentEvent = { eventId: string } & (
   | { type: "payment_succeeded"; orderId: string; providerPaymentId: string; amountCents: number; currency: string }
-  | { type: "payment_failed"; orderId: string }
+  /** A slow payment (bank transfer) has started and will clear in a few days. */
+  | { type: "payment_processing"; orderId: string }
+  /** final = the payment can't be tried again. */
+  | { type: "payment_failed"; orderId: string; final: boolean }
   | { type: "refund_succeeded"; providerPaymentId: string; refundId: string; amountCents: number; restock: boolean }
   | { type: "dispute_opened"; providerPaymentId: string }
   | { type: "payout_account_updated"; payoutAccountId: string; payoutsEnabled: boolean }

@@ -1,10 +1,10 @@
-# LatAm Marketplace
+# SoderSource
 
-A B2B marketplace: suppliers list products, buyers order them, the platform holds the payment
-until delivery and then pays the supplier, minus a platform fee.
+A B2B marketplace: US businesses buy wholesale from suppliers in Mexico and South America. The
+platform holds the payment until delivery and then pays the supplier, minus a platform fee.
 
-**Stack:** Next.js (website and server code) · Supabase (Postgres database, logins, file storage)
-· Stripe Connect (payments and supplier payouts) · hosted on Vercel.
+**Stack:** Next.js (website and server code) · Supabase (Postgres database, logins, photos)
+· Stripe Connect (payments and supplier payouts) · hosted on Netlify.
 
 Design canvas: https://claude.ai/code/artifact/8e5fc924-0f1a-4bbd-ab5f-b09e7923f03f
 (exported copy in `design/canvas/`; see the "Build plan (USA)" page).
@@ -29,42 +29,63 @@ all-or-nothing transaction.
 - Every webhook event is stored in `payment_events`; repeats are ignored.
 - `ledger_entries` records each charge, fee, transfer and refund and should always match the provider.
 - Flow: buyer pays → money held on the platform (escrow-style) → supplier ships → buyer confirms
-  delivery → supplier's share is paid out (`app/api/orders/[id]/delivered`).
+  delivery → supplier's share is paid out (`lib/services/orders.ts`).
 - A payment that arrives after the hold expired is refunded automatically.
 
 ### Built to be swapped
-- **Payments** sit behind one interface, `lib/payments/types.ts`. Stripe Connect is the only
-  implementation today (`lib/payments/stripe.ts`). To use another processor or a licensed escrow
+- **Payments** sit behind one interface, `lib/payments/types.ts`. There are two: Stripe
+  Connect (`stripe.ts`) and pretend payments for demos (`test.ts`). To use another processor or a licensed escrow
   service, implement the same interface and register it in `lib/payments/index.ts`; set
   `PAYMENT_PROVIDER`. Checkout, payouts, refunds and the database don't change.
 - **Database**: plain Postgres. Supabase hosts it, but the migrations run on any Postgres 16.
-- **Hosting**: a standard Next.js app; Vercel is the default but any Node host works.
+- **Hosting**: a standard Next.js app; it runs on Netlify, and any Node host works.
 - Database calls that hit a lock conflict are retried automatically (`lib/db.ts`).
 
 ### Who can see what
 Row level security (`…_row_level_security.sql`): anyone can browse active products and stock counts;
-buyers and suppliers see only their own orders; the ledger and Stripe data are server-only;
+buyers see only their own orders, and suppliers see theirs once paid; the ledger and Stripe data are server-only;
 tax IDs and Stripe account IDs are never sent to browsers.
 
-## API (server routes)
+## Where things are
 
-| Route | Who | What |
+| Folder | What's in it |
+|---|---|
+| `app/` | One folder per page. `app/actions/` holds everything a form can do |
+| `components/` | Shared pieces of the screens |
+| `lib/config.ts` | Site name, categories, countries |
+| `lib/services/orders.ts` | Placing orders, payouts, refunds, the hourly job |
+| `lib/payments/` | Payment providers: `stripe.ts`, and `test.ts` for demos |
+| `supabase/migrations/` | The database, in order. Never edit an old file; add a new one |
+| `supabase/sample-data.sql` | Made-up suppliers for demos |
+
+| Address | Who calls it | What |
 |---|---|---|
-| `POST /api/checkout` | buyer | hold stock, create order, start Stripe payment |
-| `POST /api/payments/webhook` | payment provider | confirm payments, release failed holds, record refunds and disputes |
-| `POST /api/orders/:id/shipped` | supplier | mark shipped |
-| `POST /api/orders/:id/delivered` | buyer | confirm delivery and pay the supplier |
-| `POST /api/payouts/onboard` | supplier | set up payouts with the provider |
+| `POST /api/payments/webhook` | Stripe | confirm payments, bank transfers, refunds, disputes |
+| `GET /api/cron/settle` | hourly job | confirm old deliveries, pay suppliers, retry refunds |
 
 ## Running it
 
 ```bash
 npm install
-cp .env.example .env.local   # fill in Supabase and Stripe test keys
-npx supabase db push         # applies supabase/migrations to your Supabase project
+npx supabase start           # a private copy of the database on your computer (needs Docker)
+cp .env.example .env.local   # fill in the values that command prints
 npm run dev                  # http://localhost:3000
-stripe listen --forward-to localhost:3000/api/payments/webhook   # local webhooks
 ```
+
+Make yourself an admin (use the email you signed up with, in lower case):
+`insert into platform_admins values ('you@example.com');`
+
+## Before taking real money
+
+- Stripe: create the account, turn on Connect, set the four Stripe values in `.env.example`, set
+  `PAYMENT_PROVIDER=stripe`, and add a webhook to `/api/payments/webhook` for `payment_intent.*`,
+  `refund.*`, `charge.dispute.created` and (from connected accounts) `account.updated`.
+- Ask Stripe which supplier countries it can pay out to from a US account, and whether
+  cross-border transfers may be tied to the buyer's charge (`source_transaction` in `stripe.ts`).
+- Email: Supabase's built-in email only reaches your own team. Add an email service under
+  Authentication > Emails > SMTP so buyers and suppliers get their confirmation links.
+- Suspend the sample suppliers in Admin.
+- Have a lawyer review the money flow, terms and sales tax, and a developer review security.
 
 ## Tests
 
@@ -87,6 +108,9 @@ twice, that each paid order was charged exactly once and that payouts equal tota
 Last local run: 90 simultaneous clients for 60 s, about 84,000 operations, 0 failures, all
 12 rules held.
 
+`tests/e2e/run.mjs` walks through the whole site in a real browser: sign-up, verification,
+checkout, shipping, payouts, quotes, refunds and privacy between companies.
+
 ## Not built yet
-Screens (storefront, supplier center, buyer account, admin), login pages, auto-confirming delivery
-after N days, quotes (RFQ), shipping, and email notifications.
+Shopping cart (one product per order today), sales tax, email notifications, Spanish, inviting
+teammates, and refunds after a supplier was already paid (do those in Stripe).

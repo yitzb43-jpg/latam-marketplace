@@ -2,7 +2,7 @@
 // it only sees PaymentEvent, never Stripe objects. Every branch is safe to run twice.
 import { rpc } from "@/lib/db";
 import { supabaseAdmin } from "@/lib/supabase/admin";
-import { payments } from "./index";
+import { sendRefund } from "@/lib/services/orders";
 import type { PaymentEvent } from "./types";
 
 export async function handlePaymentEvent(event: PaymentEvent) {
@@ -19,19 +19,20 @@ export async function handlePaymentEvent(event: PaymentEvent) {
       });
       if (status === "refund_required") {
         // Paid after the stock hold expired: give the money back automatically.
-        await payments().refund({
-          orderId: event.orderId,
-          providerPaymentId: event.providerPaymentId,
-          restock: false,
-          reason: "hold_expired",
-          idempotencyKey: `late-payment-refund-${event.providerPaymentId}`,
-        });
+        await sendRefund(event.orderId);
       }
       return;
     }
 
+    case "payment_processing": {
+      await rpc("mark_payment_processing", { p_order_id: event.orderId });
+      return;
+    }
+
     case "payment_failed": {
-      await rpc("release_order_hold", { p_order_id: event.orderId });
+      // A declined card can be tried again until the hold runs out. A bank transfer that
+      // bounced, or a cancelled payment, puts the stock back on sale.
+      await rpc("handle_failed_payment", { p_order_id: event.orderId, p_final: event.final });
       return;
     }
 
