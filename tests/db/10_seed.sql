@@ -4,10 +4,10 @@ insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-0000000000b1', 'buyer-b@example.com'),
   ('00000000-0000-0000-0000-0000000000c1', 'supplier@example.com');
 
-insert into companies (id, legal_name, display_name, kind) values
-  ('10000000-0000-0000-0000-00000000000a', 'Buyer A LLC', 'Buyer A', 'buyer'),
-  ('10000000-0000-0000-0000-00000000000b', 'Buyer B LLC', 'Buyer B', 'buyer'),
-  ('10000000-0000-0000-0000-00000000000c', 'Finca Sur SA', 'Finca Sur', 'supplier');
+insert into companies (id, legal_name, display_name, kind, verification) values
+  ('10000000-0000-0000-0000-00000000000a', 'Buyer A LLC', 'Buyer A', 'buyer', 'pending'),
+  ('10000000-0000-0000-0000-00000000000b', 'Buyer B LLC', 'Buyer B', 'buyer', 'pending'),
+  ('10000000-0000-0000-0000-00000000000c', 'Finca Sur SA', 'Finca Sur', 'supplier', 'verified');
 insert into company_members values
   ('10000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-0000000000a1', 'owner'),
   ('10000000-0000-0000-0000-00000000000b', '00000000-0000-0000-0000-0000000000b1', 'owner'),

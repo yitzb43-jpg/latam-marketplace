@@ -2,8 +2,8 @@
 -- 200 products from 10 suppliers, each stocked in 2 warehouses; 50 buyer companies.
 create schema stress;
 
-insert into companies (id, legal_name, display_name, kind)
-select ('a0000000-0000-0000-0000-' || lpad(g::text, 12, '0'))::uuid, 'Supplier ' || g, 'Supplier ' || g, 'supplier'
+insert into companies (id, legal_name, display_name, verification, kind)
+select ('a0000000-0000-0000-0000-' || lpad(g::text, 12, '0'))::uuid, 'Supplier ' || g, 'Supplier ' || g, 'verified', 'supplier'
 from generate_series(1, 10) g;
 insert into companies (id, legal_name, display_name, kind)
 select ('b0000000-0000-0000-0000-' || lpad(g::text, 12, '0'))::uuid, 'Buyer ' || g, 'Buyer ' || g, 'buyer'
