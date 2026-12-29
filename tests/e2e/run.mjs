@@ -304,7 +304,7 @@ try {
   await shopper.sees("Your cart is empty");
 
   say("Spanish: the switch is remembered, pages and emails follow, search finds samples");
-  await shopper.press_("Español");
+  await shopper.getByLabel("Language").selectOption("es");
   await shopper.sees("Tu carrito está vacío");
   assert.equal(await shopper.locator("html").getAttribute("lang"), "es");
   await shopper.go("/products?q=cinturón");
@@ -320,6 +320,22 @@ try {
   await visitor.getByText("Compra por categoría").waitFor();
   assert.equal(new Set(mail.map((m) => m.key)).size, mail.length, "no email was sent twice");
   assert.equal(sql("select count(*) from email_outbox where status = 'waiting' and attempts > 0"), "0");
+
+  say("Hebrew: right to left, remembered, search finds samples, chosen from the browser's language");
+  await shopper.getByLabel("Idioma").selectOption("he");
+  await shopper.getByText("הכסף הוחזר").first().waitFor();
+  assert.equal(await shopper.locator("html").getAttribute("dir"), "rtl");
+  for (const [name, path] of [["home", "/"], ["search", "/products?q=חגורת"], ["order", `/orders/${cartOrder}`], ["orders", "/orders"], ["sell", "/sell"]]) {
+    await shopper.go(path);
+    const [page, screen] = await shopper.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
+    assert.ok(page <= screen, `${path} is wider than the screen in Hebrew`);
+    if (name === "search") await shopper.sees("חגורת עור");
+    if (name === "order") assert.doesNotMatch(await shopper.locator("main").innerText(), /Shipping|Total|Free/, "nothing left in English");
+    await shopper.shot(`he-${name}`);
+  }
+  const hebrew = await (await browser.newContext({ locale: "he-IL" })).newPage();
+  await hebrew.goto(SITE);
+  await hebrew.getByText("קנייה לפי קטגוריה").waitFor();
 
   say("desktop pages");
   for (const [name, path] of [["home", "/"], ["products", "/products"], ["how", "/how-it-works"], ["sell", "/sell"], ["login", "/login"]]) { await other.go(path); await other.shot(name); }

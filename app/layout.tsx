@@ -23,7 +23,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const t = await getT();
   return (
-    <html lang={t.lang} className={`${inter.variable} ${grotesk.variable} antialiased`}>
+    <html lang={t.lang} dir={t.dir} className={`${inter.variable} ${grotesk.variable} antialiased`}>
       <body className="flex min-h-screen flex-col">
         <a href="#main" className="sr-only focus:not-sr-only focus:p-3">{t("Skip to content")}</a>
         <LangProvider lang={t.lang}>

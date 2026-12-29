@@ -24,18 +24,18 @@ export default async function QuotePage({ params }: { params: Promise<{ id: stri
   return (
     <div className="page max-w-3xl">
       <Link href="/quotes" className="link text-sm">{t("All quotes")}</Link>
-      <div><h1 className="title">{q.quantity} × {q.variant.product.title}</h1><p className="text-muted">{t("Quote #{number}", { number: q.number })} · {buying ? q.supplier.display_name : q.buyer.display_name} · {expired ? t("Offer expired") : t(QUOTE_STATUS[q.status])}</p></div>
+      <div><h1 className="title">{q.quantity} × <bdi>{q.variant.product.title}</bdi></h1><p className="text-muted">{t("Quote #{number}", { number: q.number })} · <bdi>{buying ? q.supplier.display_name : q.buyer.display_name}</bdi> · {expired ? t("Offer expired") : t(QUOTE_STATUS[q.status])}</p></div>
       <section className="card flex flex-col gap-1">
         <h2 className="text-xl">{t("The request")}</h2>
         <p>{t("{quantity} × {unit}, shipped to ZIP {shipToZip}", { quantity: q.quantity, unit: q.variant.title, shipToZip: q.ship_to_zip ?? "" })}</p>
-        {q.request_note && <p className="whitespace-pre-line text-muted">{q.request_note}</p>}
+        {q.request_note && <p className="whitespace-pre-line text-muted" dir="auto">{q.request_note}</p>}
         <p className="text-sm text-muted">{t("Listed price: {amount} each", { amount: money(q.variant.unit_price_cents) })}</p>
       </section>
       {q.unit_price_cents !== null && (
         <section className="card flex flex-col gap-4">
           <h2 className="text-xl">{buying ? t("The supplier's offer") : t("Your offer")}</h2>
           <Lines totalLabel={buying ? t("You pay") : t("Buyer pays")} total={money(goods + q.shipping_cents!)} rows={[[`${q.quantity} × ${money(q.unit_price_cents)}`, money(goods)], [t("Shipping"), q.shipping_cents ? money(q.shipping_cents) : t("Free")], [t("Marketplace fees for the buyer"), "$0.00", true]]} />
-          {q.offer_note && <p className="whitespace-pre-line text-muted">{q.offer_note}</p>}
+          {q.offer_note && <p className="whitespace-pre-line text-muted" dir="auto">{q.offer_note}</p>}
           {q.status === "quoted" && <p className="text-sm text-muted">{expired ? t("This offer expired {date}", { date: t.day(q.valid_until) }) : t("Good until {date}", { date: t.day(q.valid_until) })}</p>}
           {buying && q.status === "quoted" && !expired && <Link href={`/checkout?quote=${q.id}`} className="btn">{t("Accept and pay {amount}", { amount: money(goods + q.shipping_cents!) })}</Link>}
           {buying && q.order_id && <Link href={`/orders/${q.order_id}`} className="btn">{t("See the order")}</Link>}

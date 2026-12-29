@@ -1,6 +1,7 @@
 import { money } from "@/lib/format";
 import type { OrderDetail } from "@/lib/queries";
 import { getT } from "@/lib/i18n/server";
+import type { T } from "@/lib/i18n/translate";
 
 export async function OrderProgress({ order: o, isBuyer }: { order: OrderDetail; isBuyer: boolean }) {
   const t = await getT();
@@ -23,8 +24,8 @@ export async function OrderProgress({ order: o, isBuyer }: { order: OrderDetail;
   );
 }
 
-export function itemRows(o: OrderDetail): [string, string][] {
-  return o.items.map((i) => [`${i.quantity} × ${money(i.unit_price_cents)} ${i.title} (${i.unit})`, money(i.quantity * i.unit_price_cents)]);
+export function itemRows(o: OrderDetail, t: T): [string, string][] {
+  return o.items.map((i) => [`${i.quantity} × ${money(i.unit_price_cents)} ${t.keep(i.title)} (${t.keep(i.unit)})`, money(i.quantity * i.unit_price_cents)]);
 }
 
 export async function ShippingCard({ order: o }: { order: OrderDetail }) {
@@ -32,8 +33,8 @@ export async function ShippingCard({ order: o }: { order: OrderDetail }) {
   return (
     <section className="card flex flex-col gap-2 text-[15px]">
       <h2 className="text-xl">{t("Shipping")}</h2>
-      {o.ship_to && <address className="not-italic text-muted">{o.ship_to.business}<br />{o.ship_to.street}<br />{o.ship_to.city}, {o.ship_to.state} {o.ship_to.zip}<br />{o.ship_to.phone}</address>}
-      {o.carrier ? <p>{o.carrier}{o.tracking_number && <> · {t("tracking")} <b className="break-all">{o.tracking_number}</b></>}</p> : <p className="text-muted">{t("Not shipped yet")}</p>}
+      {o.ship_to && <address className="not-italic text-muted"><bdi>{o.ship_to.business}</bdi><br /><bdi>{o.ship_to.street}</bdi><br /><bdi>{o.ship_to.city}, {o.ship_to.state} {o.ship_to.zip}</bdi><br /><bdi>{o.ship_to.phone}</bdi></address>}
+      {o.carrier ? <p><bdi>{o.carrier}</bdi>{o.tracking_number && <> · {t("tracking")} <b className="break-all"><bdi>{o.tracking_number}</bdi></b></>}</p> : <p className="text-muted">{t("Not shipped yet")}</p>}
     </section>
   );
 }

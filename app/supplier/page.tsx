@@ -22,7 +22,7 @@ export default async function Supplier() {
   ];
   return (
     <>
-      <div className="flex flex-wrap items-center justify-between gap-3"><h1 className="title">{company.display_name}</h1><Link href="/supplier/products/new" className="btn">{t("Add a product")}</Link></div>
+      <div className="flex flex-wrap items-center justify-between gap-3"><h1 className="title"><bdi>{company.display_name}</bdi></h1><Link href="/supplier/products/new" className="btn">{t("Add a product")}</Link></div>
       <ul className="grid grid-cols-2 gap-4 lg:grid-cols-4">{stats.map(([name, value, href]) => <li key={name}><Link href={href} className="card block text-ink no-underline hover:border-brand"><span className="text-sm text-muted">{t(name)}</span><p className="font-display text-2xl font-bold">{value}</p></Link></li>)}</ul>
       {!company.payouts_enabled && <div className="card flex flex-wrap items-center justify-between gap-3"><p><b>{t("Tell us where to send your money.")}</b>{" "}{t("You need this before your first payout.")}</p><Link href="/supplier/payouts" className="btn-quiet btn-small">{t("Set up payouts")}</Link></div>}
       {toShip.length > 0 && <section className="flex flex-col gap-3"><h2 className="text-xl">{t("Ready to ship")}</h2><OrderList orders={toShip} side="supplier" /></section>}

@@ -39,7 +39,7 @@ export default async function Pay({ params }: { params: Promise<{ id: string }> 
         <aside className="flex flex-col gap-4">
           <section className="card flex flex-col gap-4">
             <h2 className="text-xl">{t("What you're paying for")}</h2>
-            <Lines totalLabel={t("Total")} total={amount} rows={[...itemRows(order), [t("Shipping"), order.shipping_cents ? money(order.shipping_cents) : t("Free")], [t("Marketplace fees"), "$0.00", true]]} />
+            <Lines totalLabel={t("Total")} total={amount} rows={[...itemRows(order, t), [t("Shipping"), order.shipping_cents ? money(order.shipping_cents) : t("Free")], [t("Marketplace fees"), "$0.00", true]]} />
           </section>
           <Shield title={t("Protected until delivery")}>{t("{supplier} is paid only after your order arrives.", { supplier: order.supplier.display_name })}</Shield>
         </aside>

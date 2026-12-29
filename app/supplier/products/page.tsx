@@ -31,7 +31,7 @@ export default async function SupplierProducts({ searchParams }: { searchParams:
             <li key={p.id} className="card flex flex-wrap items-center gap-4">
               <Photo src={p.image_url} alt="" className="size-16 shrink-0 rounded-[10px]" />
               <div className="min-w-48 flex-1">
-                <Link href={`/products/${p.id}`} className="font-bold text-ink">{p.title}</Link>
+                <Link href={`/products/${p.id}`} className="font-bold text-ink"><bdi>{p.title}</bdi></Link>
                 <p className="text-sm text-muted">{t("{amount} per {unit}", { amount: money(v.unit_price_cents), unit: v.title })} · {p.status === "active" ? t("On sale") : t("Draft")}</p>
                 <p className="text-sm">{t("{n} available", { n: stock?.available ?? 0 })}{stock && stock.reserved > 0 && t(", {reserved} being bought right now", { reserved: stock.reserved })}</p>
               </div>

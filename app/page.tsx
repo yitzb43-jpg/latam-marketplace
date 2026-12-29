@@ -28,7 +28,7 @@ export default async function Home() {
         {/* Two copies side by side, so the strip can scroll forever without a jump. */}
         <div aria-hidden className="strip overflow-hidden pb-8">
           <div className="strip-inner flex w-max">
-            {[...HERO_PHOTOS, ...HERO_PHOTOS].map((src, i) => <Photo key={i} src={src} alt="" className="mr-3 aspect-[4/3] w-44 rounded-2xl sm:mr-4 sm:w-64" />)}
+            {[...HERO_PHOTOS, ...HERO_PHOTOS].map((src, i) => <Photo key={i} src={src} alt="" className="me-3 aspect-[4/3] w-44 rounded-2xl sm:me-4 sm:w-64" />)}
           </div>
         </div>
       </section>

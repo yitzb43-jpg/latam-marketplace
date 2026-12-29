@@ -37,7 +37,7 @@ export async function findProducts(o: { q?: string; category?: string; origin?: 
   let query = db.from("products").select(PRODUCT, { count: "exact" }).eq("status", "active").order("created_at", { ascending: false }).order("id").range(from, from + size - 1);
   // Every word must appear in the name. Characters with a special meaning in a search are dropped.
   for (const word of (o.q ?? "").replace(/[%_\\*(),"]/g, " ").split(/\s+/).filter(Boolean).slice(0, 6)) {
-    const samples = lang === "es" ? sampleTitlesMatching(word).map((t) => `,title.eq."${t}"`).join("") : "";
+    const samples = sampleTitlesMatching(word, lang).map((t) => `,title.eq."${t}"`).join("");
     query = query.or(`title.ilike."%${word}%",description.ilike."%${word}%",category.ilike."%${word}%"${samples}`);
   }
   if (o.category) query = query.eq("category", o.category);

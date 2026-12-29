@@ -1,9 +1,11 @@
-// Checks that every sentence on the site has a Spanish version, with the same {blanks}.
-// Usage: node tests/spanish.mjs   (add --list to print what's missing as JSON)
+// Checks that every sentence on the site has a version in every language, with the same {blanks}, and that
+// the sample products are translated too.
+// Usage: node tests/languages.mjs   (add --list to print what's missing as JSON)
 import { readFileSync, globSync } from "node:fs";
 import ts from "typescript";
 
-const es = JSON.parse(readFileSync("lib/i18n/es.json", "utf8"));
+const LANGUAGES = { es: "Spanish", he: "Hebrew" };
+const read = (name) => JSON.parse(readFileSync(`lib/i18n/${name}.json`, "utf8"));
 const wanted = new Set();
 const isText = (s) => /[A-Za-z]{2}/.test(s);
 const add = (n) => { if (n && (ts.isStringLiteral(n) || ts.isNoSubstitutionTemplateLiteral(n)) && isText(n.text)) wanted.add(n.text); };
@@ -32,12 +34,17 @@ for (const file of globSync("{app,components,lib}/**/*.{ts,tsx}")) {
 for (const text of [...wanted]) if (/^\/|^[a-z_]+$/.test(text) && !["missing", "star", "stars", "tracking"].includes(text)) wanted.delete(text);
 
 const blanks = (s) => [...s.matchAll(/\{\w+\}/g)].map(String).sort().join();
-const missing = [...wanted].filter((s) => !Object.hasOwn(es, s));
-const uneven = Object.entries(es).filter(([en, text]) => blanks(en) !== blanks(text)).map(([en]) => en);
-const unused = Object.keys(es).filter((s) => !wanted.has(s));
-if (process.argv.includes("--list")) console.log(JSON.stringify(missing, null, 0).replaceAll('","', '",\n"'));
-else {
-  for (const [what, list] of [["No Spanish for", missing], ["Different {blanks} in", uneven], ["No longer used", unused]]) for (const s of list) console.log(`${what}: ${s}`);
-  if (missing.length || uneven.length || unused.length) process.exit(1);
-  console.log(`All ${wanted.size} sentences have Spanish.`);
+const samples = new Set(Object.keys(LANGUAGES).flatMap((lang) => Object.keys(read(`samples-${lang}`))));
+let bad = false;
+for (const [lang, name] of Object.entries(LANGUAGES)) {
+  for (const [file, needed] of [[lang, wanted], [`samples-${lang}`, samples]]) {
+    const words = read(file);
+    const missing = [...needed].filter((s) => !Object.hasOwn(words, s));
+    if (process.argv.includes("--list")) { console.log(file, JSON.stringify(missing, null, 1)); continue; }
+    const uneven = Object.entries(words).filter(([en, text]) => blanks(en) !== blanks(text)).map(([en]) => en);
+    const unused = Object.keys(words).filter((s) => !needed.has(s));
+    for (const [what, list] of [[`No ${name} for`, missing], [`Different {blanks} in ${name}`, uneven], [`No longer used in ${name}`, unused]]) for (const s of list) { console.log(`${what}: ${s}`); bad = true; }
+  }
 }
+if (bad) process.exit(1);
+if (!process.argv.includes("--list")) console.log(`All ${wanted.size} sentences and ${samples.size} sample texts are in ${Object.values(LANGUAGES).join(" and ")}.`);

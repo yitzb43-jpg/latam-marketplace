@@ -30,7 +30,7 @@ const LETTERS: Record<string, (about: About, t: T) => Letter> = {
     return {
       subject: t("New order #{number}: {name}", { number: o.number, name: orderName(o, t) }),
       lines: [t("{buyer} has paid. Send the goods, then add the tracking details to the order.", { buyer: o.buyer.display_name })],
-      rows: [...items(o), [t("Shipping"), money(o.shipping_cents)], [t("Marketplace fee"), `−${money(o.platform_fee_cents)}`], [t("You receive"), money(o.total_cents - o.platform_fee_cents)]],
+      rows: [...items(o, t), [t("Shipping"), money(o.shipping_cents)], [t("Marketplace fee"), t.keep(`−${money(o.platform_fee_cents)}`)], [t("You receive"), money(o.total_cents - o.platform_fee_cents)]],
       button: orderButton(o, t),
     };
   },
@@ -82,7 +82,7 @@ const LETTERS: Record<string, (about: About, t: T) => Letter> = {
   quote_new: ({ quote }, t) => {
     const q = quote!;
     return {
-      subject: t("{buyer} wants a price for {name}", { buyer: q.buyer.display_name, name: `${q.quantity} × ${q.variant.product.title}` }),
+      subject: t("{buyer} wants a price for {name}", { buyer: q.buyer.display_name, name: `${q.quantity} × ${t.keep(q.variant.product.title)}` }),
       lines: [t("Send your price and shipping cost. The buyer sees the full total and decides.")],
       quote: q.request_note, button: quoteButton(q, t("Send your price")),
     };
@@ -93,13 +93,13 @@ const LETTERS: Record<string, (about: About, t: T) => Letter> = {
     return {
       subject: t("{supplier} sent you a price", { supplier: q.supplier.display_name }),
       lines: [t("This offer is good until {date}.", { date: t.day(q.valid_until) })],
-      rows: [[`${q.quantity} × ${money(q.unit_price_cents ?? 0)} ${q.variant.product.title}`, money(goods)], [t("Shipping"), shipping(q.shipping_cents ?? 0, t)], [t("Total"), money(goods + (q.shipping_cents ?? 0))]],
+      rows: [[`${q.quantity} × ${money(q.unit_price_cents ?? 0)} ${t.keep(q.variant.product.title)}`, money(goods)], [t("Shipping"), shipping(q.shipping_cents ?? 0, t)], [t("Total"), money(goods + (q.shipping_cents ?? 0))]],
       quote: q.offer_note, button: quoteButton(q, t("See the offer")),
     };
   },
   quote_declined: ({ quote }, t) => ({
     subject: t("{supplier} can't take this request", { supplier: quote!.supplier.display_name }),
-    lines: [t("They declined your request for {name}. Other suppliers may be able to help.", { name: `${quote!.quantity} × ${quote!.variant.product.title}` })],
+    lines: [t("They declined your request for {name}. Other suppliers may be able to help.", { name: `${quote!.quantity} × ${t.keep(quote!.variant.product.title)}` })],
     button: [t("Browse products"), "/products"],
   }),
   message_new: ({ order, quote, message, company }, t) => ({
@@ -125,8 +125,8 @@ const LETTERS: Record<string, (about: About, t: T) => Letter> = {
 };
 
 const shipping = (cents: number, t: T) => (cents ? money(cents) : t("Free"));
-const items = (o: OrderDetail) => o.items.map((i): [string, string] => [`${i.quantity} × ${money(i.unit_price_cents)} ${i.title}`, money(i.quantity * i.unit_price_cents)]);
-const receipt = (o: OrderDetail, t: T): [string, string][] => [...items(o), [t("Shipping"), shipping(o.shipping_cents, t)], [t("Total"), money(o.total_cents)]];
+const items = (o: OrderDetail, t: T) => o.items.map((i): [string, string] => [`${i.quantity} × ${money(i.unit_price_cents)} ${t.keep(i.title)}`, money(i.quantity * i.unit_price_cents)]);
+const receipt = (o: OrderDetail, t: T): [string, string][] => [...items(o, t), [t("Shipping"), shipping(o.shipping_cents, t)], [t("Total"), money(o.total_cents)]];
 const orderButton = (o: OrderDetail, t: T): [string, string] => [t("See the order"), `/orders/${o.id}`];
 const quoteButton = (q: QuoteDetail, label: string): [string, string] => [label, `/quotes/${q.id}`];
 
@@ -136,16 +136,17 @@ function render({ subject, lines, quote, rows, button: [label, path] }: Letter, 
   subject = subject.replace(/\s+/g, " ").trim();
   const url = siteUrl() + path;
   const footer = t("You're getting this because you have an account on {site}.", { site: SITE_NAME });
+  const [start, end] = t.dir === "rtl" ? ["right", "left"] : ["left", "right"];
   const cell = "padding:8px 0;border-top:1px solid #dfe5e1;vertical-align:top";
-  const html = `<!doctype html><html lang="${t.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${safe(subject)}</title></head>
-<body style="margin:0;background:#f5f7f6;font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#17211d;font-size:16px;line-height:1.5">
+  const html = `<!doctype html><html lang="${t.lang}" dir="${t.dir}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${safe(subject)}</title></head>
+<body dir="${t.dir}" style="margin:0;background:#f5f7f6;font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#17211d;font-size:16px;line-height:1.5">
 <div style="max-width:560px;margin:0 auto;padding:24px 16px">
 <p style="font-size:20px;font-weight:bold;color:#0b5d4e;margin:0 0 16px">${SITE_NAME}</p>
 <div style="background:#fff;border:1px solid #dfe5e1;border-radius:14px;padding:24px">
 <h1 style="font-size:22px;line-height:1.25;margin:0 0 12px">${safe(subject)}</h1>
 ${lines.map((l) => `<p style="margin:0 0 12px">${safe(l)}</p>`).join("\n")}
-${quote ? `<p style="margin:0 0 12px;padding:12px;background:#f5f7f6;border-radius:8px;white-space:pre-line">${safe(quote)}</p>` : ""}
-${rows?.length ? `<table role="presentation" style="width:100%;border-collapse:collapse;margin:8px 0 12px;font-size:15px">${rows.map(([a, b]) => `<tr><td style="${cell}">${safe(a)}</td><td style="${cell};text-align:right;font-weight:bold;padding-left:12px">${safe(b)}</td></tr>`).join("")}</table>` : ""}
+${quote ? `<p style="margin:0 0 12px;padding:12px;background:#f5f7f6;border-radius:8px;white-space:pre-line" dir="auto">${safe(quote)}</p>` : ""}
+${rows?.length ? `<table role="presentation" style="width:100%;border-collapse:collapse;margin:8px 0 12px;font-size:15px">${rows.map(([a, b]) => `<tr><td style="${cell}">${safe(a)}</td><td style="${cell};text-align:${end};font-weight:bold;padding-${start}:12px">${safe(b)}</td></tr>`).join("")}</table>` : ""}
 <p style="margin:20px 0 0"><a href="${safe(url)}" style="display:inline-block;background:#0b5d4e;color:#fff;text-decoration:none;font-weight:bold;padding:12px 20px;border-radius:10px">${safe(label)}</a></p>
 </div>
 <p style="font-size:13px;color:#5b6862;margin:16px 0 0">${safe(footer)}</p>

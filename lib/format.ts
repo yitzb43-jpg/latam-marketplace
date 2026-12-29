@@ -46,6 +46,6 @@ export const QUOTE_STATUS: Record<string, string> = {
 
 type Named = { items: { quantity: number; title: string }[] };
 export function orderName({ items }: Named, t: T) {
-  return items.length === 1 ? `${items[0].quantity} × ${items[0].title}`
+  return items.length === 1 ? `${items[0].quantity} × ${t.keep(items[0].title)}`
     : t("{name} and {n} more", { name: items[0].title, n: items.length - 1 });
 }

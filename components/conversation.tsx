@@ -13,8 +13,8 @@ export async function Conversation({ subject, me, other }: { subject: { order_id
         <ul className="flex flex-col gap-3">
           {messages.map((m) => (
             <li key={m.id} className={`max-w-[85%] rounded-xl p-3 ${m.sender_company_id === me ? "self-end bg-mint" : "self-start bg-paper"}`}>
-              <p className="whitespace-pre-line break-words">{m.body}</p>
-              <p className="mt-1 text-xs text-muted">{m.sender_company_id === me ? t("You") : other} · {t.dayTime(m.created_at)}{" "}{t("ET")}</p>
+              <p className="whitespace-pre-line break-words" dir="auto">{m.body}</p>
+              <p className="mt-1 text-xs text-muted"><bdi>{m.sender_company_id === me ? t("You") : other}</bdi> · {t.dayTime(m.created_at)}{" "}{t("ET")}</p>
             </li>
           ))}
         </ul>

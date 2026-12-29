@@ -82,8 +82,9 @@ Make yourself an admin (use the email you signed up with, in lower case):
 - **Emails** (`lib/email`): the database queues them (`email_outbox`) in the same transaction as the
   change they're about; the server sends them right after, and the hourly job retries. Off until
   `EMAIL_PROVIDER=resend`, `RESEND_API_KEY` and `EMAIL_FROM` are set. The words are in `write.ts`.
-- **Spanish** (`lib/i18n`): write English inside `t("...")` and add the Spanish to `es.json`.
-  `node tests/spanish.mjs` lists anything missing; CI runs it. What suppliers and buyers type is
+- **Spanish and Hebrew** (`lib/i18n`): write English inside `t("...")` and add the translations to
+  `es.json` and `he.json`. Hebrew pages run right to left, so use `ms-`/`me-`/`text-start` instead of
+  `ml-`/`mr-`/`text-left`, and `<bdi>` around names people typed. `node tests/languages.mjs` lists anything missing; CI runs it. What suppliers and buyers type is
   shown as typed. Supabase's own sign-up and password emails are edited in its dashboard.
 
 ## Keeping hosting cheap

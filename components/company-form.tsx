@@ -18,7 +18,7 @@ export function CompanyForm({ next, startSelling }: { next: string; startSelling
         <div className="grid gap-3 sm:grid-cols-3">
           {options.map(([value, title, note]) => (
             <label key={value} className={`cursor-pointer rounded-[10px] border-2 p-4 ${kind === value ? "border-brand bg-mint" : "border-line"}`}>
-              <input type="radio" name="kind" value={value} checked={kind === value} onChange={() => setKind(value)} className="mr-2 accent-brand" /><b>{t(title)}</b>
+              <input type="radio" name="kind" value={value} checked={kind === value} onChange={() => setKind(value)} className="me-2 accent-brand" /><b>{t(title)}</b>
               <span className="mt-1 block text-sm text-muted">{t(note)}</span>
             </label>
           ))}

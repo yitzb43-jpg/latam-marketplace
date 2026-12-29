@@ -1,8 +1,7 @@
 import Form from "next/form";
 import Link from "@/components/link";
 import { logOut } from "@/app/actions/account";
-import { setLanguage } from "@/app/actions/language";
-import { LANGUAGES } from "@/lib/i18n/translate";
+import { LanguagePicker } from "@/components/language-picker";
 import { getSession, isAdmin } from "@/lib/auth";
 import { readCart } from "@/lib/cart";
 import { CATEGORIES, paymentProviderName, SITE_NAME } from "@/lib/config";
@@ -32,9 +31,9 @@ export async function Header() {
       )}
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-7 gap-y-2 px-4 pt-3 sm:px-6">
         <Logo />
-        <div className="ml-auto flex items-center gap-x-5 text-[15px] md:order-last md:ml-0">
-          <form action={setLanguage}>{Object.entries(LANGUAGES).filter(([lang]) => lang !== t.lang).map(([lang, name]) => <button key={lang} name="lang" value={lang} lang={lang} className={item}>{name}</button>)}</form>
-          <Link href="/cart" className={item}>{t("Cart")}{inCart > 0 && <span className="pop ml-1.5 rounded-full bg-gold px-2 py-0.5 text-xs font-bold">{inCart}</span>}</Link>
+        <div className="ms-auto flex items-center gap-x-5 text-[15px] md:order-last md:ms-0">
+          <LanguagePicker />
+          <Link href="/cart" className={item}>{t("Cart")}{inCart > 0 && <span className="pop ms-1.5 rounded-full bg-gold px-2 py-0.5 text-xs font-bold">{inCart}</span>}</Link>
         </div>
         <Form action="/products" prefetch={false} role="search" className="order-last flex w-full overflow-hidden rounded-[10px] border-2 border-brand md:order-none md:w-auto md:flex-1">
           <label htmlFor="search" className="sr-only">{t("Search products")}</label>

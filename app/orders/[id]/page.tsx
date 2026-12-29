@@ -24,8 +24,8 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
   const { data: review } = await (await supabaseForUser()).from("reviews").select("rating, body").eq("order_id", o.id).maybeSingle();
   const moreInCart = isBuyer && (o.status === "paid" || o.payment_processing) && (await readCart()).length > 0;
   const lines: [string, string, boolean?][] = [
-    ...itemRows(o),
-    ["Shipping", o.shipping_cents ? money(o.shipping_cents) : "Free"],
+    ...itemRows(o, t),
+    [t("Shipping"), o.shipping_cents ? money(o.shipping_cents) : t("Free")],
   ];
 
   return (
@@ -33,7 +33,7 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
       <Link href={isBuyer ? "/orders" : "/supplier/orders"} className="link text-sm">{t("All orders")}</Link>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h1 className="title">{t("Order #{number}", { number: o.number })}</h1>
-        <p className="text-muted">{t("Placed {date}", { date: t.day(o.created_at) })} · {isBuyer ? o.supplier.display_name : o.buyer.display_name} · {total}</p>
+        <p className="text-muted">{t("Placed {date}", { date: t.day(o.created_at) })} · <bdi>{isBuyer ? o.supplier.display_name : o.buyer.display_name}</bdi> · <bdi>{total}</bdi></p>
       </div>
 
       {moreInCart && <p className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-gold/30 p-4"><b>{t("You still have items in your cart from another supplier.")}</b><Link href="/cart" className="btn btn-small">{t("Go to your cart")}</Link></p>}
@@ -86,7 +86,7 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
           </Next>
         )}
         {o.status === "shipped" && !isBuyer && <Next title={t("On its way")}>{t("You'll be paid when the buyer confirms it arrived, or automatically a few days after the expected arrival date.")}</Next>}
-        {o.status === "disputed" && <Next title={t("A problem is being reviewed")}>{t("The payment is on hold until it's settled. You can message each other below.")}{o.problem_note && <blockquote className="mt-2 border-l border-field pl-3 italic">{o.problem_note}</blockquote>}</Next>}
+        {o.status === "disputed" && <Next title={t("A problem is being reviewed")}>{t("The payment is on hold until it's settled. You can message each other below.")}{o.problem_note && <blockquote className="mt-2 border-s border-field ps-3 italic" dir="auto">{o.problem_note}</blockquote>}</Next>}
         {(o.status === "delivered" || o.status === "completed") && (
           <Next title={isBuyer ? t("Thanks for confirming") : o.status === "completed" ? t("You've been paid") : t("The order arrived")}>
             {isBuyer ? <>{t("Your order is complete.")}<form action={buyAgain} className="mt-3">{id}<button className="btn-quiet btn-small">{t("Buy again")}</button></form></>
@@ -97,7 +97,7 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
       </section>
 
       {isBuyer && ["delivered", "completed"].includes(o.status) && (review ? (
-        <section className="card flex flex-col gap-1"><h2 className="text-xl">{t("Your review")}</h2><Stars rating={review.rating} />{review.body && <p>{review.body}</p>}</section>
+        <section className="card flex flex-col gap-1"><h2 className="text-xl">{t("Your review")}</h2><Stars rating={review.rating} />{review.body && <p dir="auto">{review.body}</p>}</section>
       ) : (
         <ActionForm action={leaveReview} submit={t("Post review")} buttonClass="btn-quiet btn-small self-start" className="card">{id}
           <h2 className="text-xl">{t("How was it?")}</h2>

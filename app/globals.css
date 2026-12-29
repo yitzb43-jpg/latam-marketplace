@@ -49,7 +49,7 @@
     .tile:hover .zoom { transform: scale(1.05); }
   }
   .btn[data-busy]::after, .btn-quiet[data-busy]::after, .btn-warn[data-busy]::after {
-    content: ""; width: 1em; height: 1em; margin-left: 0.6em; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: spin 700ms linear infinite;
+    content: ""; width: 1em; height: 1em; margin-inline-start: 0.6em; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: spin 700ms linear infinite;
   }
   .pop { animation: rise 260ms ease-out both; }
   .stagger > * { animation: rise 380ms ease-out both; }
@@ -57,12 +57,15 @@
   .stagger > :nth-child(4n + 3) { animation-delay: 100ms; }
   .stagger > :nth-child(4n) { animation-delay: 150ms; }
   .strip-inner { animation: strip 60s linear infinite; }
+  [dir="rtl"] .strip-inner { animation-name: strip-rtl; }
+  [dir="rtl"] .moving-bar { transform-origin: right; }
   .moving-bar { position: fixed; inset: 0 0 auto; z-index: 50; height: 3px; background: var(--color-gold); outline: 1px solid var(--color-brand); transform: scaleX(0); transform-origin: left; opacity: 0; pointer-events: none; transition: opacity 250ms ease-out; }
   html[data-moving] .moving-bar { opacity: 1; animation: load 8s cubic-bezier(0.1, 0.8, 0.2, 1) both; }
 }
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
 @keyframes strip { to { transform: translateX(-50%); } }
+@keyframes strip-rtl { to { transform: translateX(50%); } }
 @keyframes load { from { transform: scaleX(0.05); } to { transform: scaleX(0.95); } }
 @keyframes fade-out { to { opacity: 0; } }
 

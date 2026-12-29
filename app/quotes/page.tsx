@@ -20,8 +20,8 @@ export default async function Quotes() {
             const buying = q.buyer.id === company.id;
             return (
               <li key={q.id}><Link href={`/quotes/${q.id}`} className="card flex flex-wrap items-center justify-between gap-4 text-ink no-underline hover:border-brand">
-                <div><b>{q.quantity} × {q.variant.product.title}</b><p className="text-sm text-muted">{buying ? t("From {supplier}", { supplier: q.supplier.display_name }) : t("For {buyer}", { buyer: q.buyer.display_name })} · {t.day(q.created_at)}</p></div>
-                <div className="text-right">{q.unit_price_cents && <b>{money(q.unit_price_cents * q.quantity + q.shipping_cents!)}</b>}<p className="text-sm font-semibold text-brand">{q.status === "open" && !buying ? t("Needs your price") : t(QUOTE_STATUS[q.status])}</p></div>
+                <div><b>{q.quantity} × <bdi>{q.variant.product.title}</bdi></b><p className="text-sm text-muted">{buying ? t("From {supplier}", { supplier: q.supplier.display_name }) : t("For {buyer}", { buyer: q.buyer.display_name })} · {t.day(q.created_at)}</p></div>
+                <div className="text-end">{q.unit_price_cents && <b>{money(q.unit_price_cents * q.quantity + q.shipping_cents!)}</b>}<p className="text-sm font-semibold text-brand">{q.status === "open" && !buying ? t("Needs your price") : t(QUOTE_STATUS[q.status])}</p></div>
               </Link></li>
             );
           })}

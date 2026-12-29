@@ -11,7 +11,7 @@ export default async function Account() {
   const { user, company, canSell, canBuy, role } = await requireCompany();
   return (
     <div className="page max-w-2xl">
-      <h1 className="title">{company.display_name}</h1>
+      <h1 className="title"><bdi>{company.display_name}</bdi></h1>
       <p className="text-muted">{t("Logged in as {email}", { email: user.email })}</p>
       <div className="flex flex-wrap gap-3">
         {canBuy && <Link href="/orders" className="btn">{t("My orders")}</Link>}

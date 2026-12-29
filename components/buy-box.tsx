@@ -31,7 +31,7 @@ export function BuyBox({ productId, variant, inStock, leadTimeDays }: { productI
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
             {bands.map((b) => (
               <button key={b.min_qty} type="button" onClick={() => setTyped(String(Math.max(min, b.min_qty)))} aria-pressed={b === current}
-                className={`press rounded-[10px] border px-3 py-2.5 text-left ${b === current ? "border-brand bg-brand text-white" : "border-line bg-paper"}`}>
+                className={`press rounded-[10px] border px-3 py-2.5 text-start ${b === current ? "border-brand bg-brand text-white" : "border-line bg-paper"}`}>
                 <span className="block text-[13px]">{b.label}</span><b>{money(b.unit_price_cents)}</b>
               </button>
             ))}

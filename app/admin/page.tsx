@@ -37,10 +37,10 @@ export default async function Admin() {
         {[...waiting, ...suppliers.data!.filter((x) => x.verification !== "pending")].map((c) => (
           <div key={c.id} className="card flex flex-wrap items-start justify-between gap-4">
             <div className="max-w-2xl text-[15px]">
-              <b>{c.display_name}</b> {c.is_sample && <span className="text-sm text-muted">{t("(sample)")}</span>} <span className="font-semibold text-brand">{t({ pending: "Waiting for you", verified: "Verified", rejected: "Not approved" }[c.verification as string]!)}</span>
-              <p>{c.legal_name}, {[c.city, t(COUNTRIES[c.country])].filter(Boolean).join(", ")} · {t("tax ID {id}", { id: c.tax_id || t("missing") })}</p>
+              <b><bdi>{c.display_name}</bdi></b> {c.is_sample && <span className="text-sm text-muted">{t("(sample)")}</span>} <span className="font-semibold text-brand">{t({ pending: "Waiting for you", verified: "Verified", rejected: "Not approved" }[c.verification as string]!)}</span>
+              <p><bdi>{c.legal_name}</bdi>, {[c.city, t(COUNTRIES[c.country])].filter(Boolean).join(", ")} · {t("tax ID {id}", { id: c.tax_id || t("missing") })}</p>
               <p className="text-muted">{[c.phone, c.website, t("joined {date}", { date: t.day(c.created_at) }), c.payouts_enabled ? t("payouts ready") : t("payouts not set up")].filter(Boolean).join(" · ")}</p>
-              {c.description && <p className="mt-1 text-muted">{c.description}</p>}
+              {c.description && <p className="mt-1 text-muted" dir="auto">{c.description}</p>}
             </div>
             <form action={setVerification} className="flex gap-2">
               <input type="hidden" name="company" value={c.id} />

@@ -34,9 +34,9 @@ export default async function ProductPage({ params }: Props) {
         </div>
         <div className="flex flex-col gap-5">
           <div className="flex flex-col gap-2">
-            <h1 className="title">{p.title}</h1>
+            <h1 className="title"><bdi>{p.title}</bdi></h1>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[15px]">
-              <Link href={`/suppliers/${p.supplier.id}`} className="link">{p.supplier.display_name}</Link>
+              <Link href={`/suppliers/${p.supplier.id}`} className="link"><bdi>{p.supplier.display_name}</bdi></Link>
               {p.supplier.is_sample ? <SampleTag /> : <Verified />}
               {p.ships_from && <span className="text-muted">{t("Ships from {shipsFrom}", { shipsFrom: p.ships_from })}</span>}
             </div>
@@ -47,7 +47,7 @@ export default async function ProductPage({ params }: Props) {
         </div>
       </div>
       <section className="grid gap-4 md:grid-cols-3">
-        <div className="card md:col-span-2"><h2 className="text-lg">{t("Details")}</h2><p className="mt-1.5 whitespace-pre-line text-muted">{p.description || t("The supplier hasn't added a description yet.")}</p></div>
+        <div className="card md:col-span-2"><h2 className="text-lg">{t("Details")}</h2><p className="mt-1.5 whitespace-pre-line text-muted" dir={p.description ? "auto" : undefined}>{p.description || t("The supplier hasn't added a description yet.")}</p></div>
         <div className="card">
           <h2 className="text-lg">{t("Shipping")}</h2>
           <ul className="mt-1.5 flex flex-col gap-1 text-muted">
@@ -60,7 +60,7 @@ export default async function ProductPage({ params }: Props) {
       {reviews && reviews.length > 0 && (
         <section className="flex flex-col gap-3">
           <h2 className="text-xl">{t("Reviews from buyers")}</h2>
-          {reviews.map((r) => <div key={r.order_id} className="card flex flex-col gap-1"><Stars rating={r.rating} />{r.body && <p>{r.body}</p>}<p className="text-sm text-muted">{t.day(r.created_at)}</p></div>)}
+          {reviews.map((r) => <div key={r.order_id} className="card flex flex-col gap-1"><Stars rating={r.rating} />{r.body && <p dir="auto">{r.body}</p>}<p className="text-sm text-muted">{t.day(r.created_at)}</p></div>)}
         </section>
       )}
     </div>

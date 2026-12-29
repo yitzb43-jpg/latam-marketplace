@@ -94,7 +94,7 @@ async function OrderSummary(s: Summary) {
       <p className="text-sm text-muted">{t("Sold by {supplier}", { supplier: s.supplier })}</p>
       <ul className="flex flex-col gap-3">
         {s.lines.map((l, i) => (
-          <li key={i} className="flex items-center gap-3"><Photo src={l.image} alt="" className="size-16 shrink-0 rounded-[10px]" /><div><b className="text-[15px]">{l.title}</b><p className="text-sm text-muted">{t("{qty} × {amount} per {unit}", { qty: l.qty, amount: money(l.unitPrice), unit: l.unit })}</p></div></li>
+          <li key={i} className="flex items-center gap-3"><Photo src={l.image} alt="" className="size-16 shrink-0 rounded-[10px]" /><div><b className="text-[15px]"><bdi>{l.title}</bdi></b><p className="text-sm text-muted">{t("{qty} × {amount} per {unit}", { qty: l.qty, amount: money(l.unitPrice), unit: l.unit })}</p></div></li>
         ))}
       </ul>
       <Lines totalLabel={t("Total")} total={money(s.total)} rows={[[t("Goods"), money(s.goods)], [t("Shipping"), s.shipping ? money(s.shipping) : t("Free")], [t("Marketplace fees"), "$0.00", true]]} />

@@ -29,7 +29,7 @@ const nextConfig: NextConfig = {
       { source: "/samples/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=2592000" }] },
       ...PUBLIC_PAGES.flatMap((source) => [
         // A separate copy for each login, cart and language, so nobody sees someone else's page.
-        { source, headers: [{ key: "Netlify-Vary", value: `query,language=en|${SPANISH},cookie=${loginCookies.join("|")}|cart|lang` }] },
+        { source, headers: [{ key: "Netlify-Vary", value: `query,language=en|${SPANISH}|he+he-IL+iw+iw-IL,cookie=${loginCookies.join("|")}|cart|lang` }] },
         {
           source,
           missing: loginCookies.map((key) => ({ type: "cookie" as const, key })),

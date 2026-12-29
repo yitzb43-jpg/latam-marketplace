@@ -23,14 +23,14 @@ export default async function Cart() {
       {groups.map((g) => (
         <section key={g.supplier.id} aria-label={g.supplier.display_name} className="grid items-start gap-4 lg:grid-cols-[1fr_340px]">
           <div className="card flex flex-col gap-4">
-            <h2 className="text-xl"><Link href={`/suppliers/${g.supplier.id}`} className="text-ink">{g.supplier.display_name}</Link></h2>
+            <h2 className="text-xl"><Link href={`/suppliers/${g.supplier.id}`} className="text-ink"><bdi>{g.supplier.display_name}</bdi></Link></h2>
             <ul className="flex flex-col divide-y divide-line">
               {g.lines.map((l) => (
                 <li key={l.variant.id} className="flex gap-4 py-4 first:pt-0 last:pb-0">
                   <Photo src={l.product.image_url} alt="" className="size-20 shrink-0 rounded-[10px]" />
                   <div className="flex min-w-0 flex-1 flex-col gap-2">
                     <div className="flex justify-between gap-3">
-                      <div><Link href={`/products/${l.product.id}`} className="font-bold text-ink">{l.product.title}</Link><p className="text-sm text-muted">{t("{amount} per {unit}", { amount: money(l.price.unit), unit: l.variant.title })}</p></div>
+                      <div><Link href={`/products/${l.product.id}`} className="font-bold text-ink"><bdi>{l.product.title}</bdi></Link><p className="text-sm text-muted">{t("{amount} per {unit}", { amount: money(l.price.unit), unit: l.variant.title })}</p></div>
                       <b>{money(l.price.goods)}</b>
                     </div>
                     <CartQuantity key={`${l.variant.id}-${l.quantity}`} variantId={l.variant.id} quantity={l.quantity} name={l.product.title} />
