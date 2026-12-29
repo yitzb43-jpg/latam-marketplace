@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ProductGrid } from "@/components/product-card";
-import { Empty } from "@/components/ui";
-import { CATEGORIES } from "@/lib/config";
+import { Empty, Photo } from "@/components/ui";
+import { CATEGORIES, CATEGORY_PHOTOS, HERO_PHOTOS } from "@/lib/config";
 import { findProducts } from "@/lib/queries";
 
 const STEPS = [
@@ -11,16 +11,22 @@ const STEPS = [
 ];
 
 export default async function Home() {
-  const { products } = await findProducts({ limit: 8 });
+  const { products } = await findProducts({ limit: 12 });
   return (
     <>
       <section className="border-b border-line bg-white">
-        <div className="mx-auto flex max-w-6xl flex-col gap-5 px-4 py-14 sm:px-6 sm:py-20">
-          <h1 className="max-w-3xl text-4xl leading-[1.05] sm:text-[56px]">Buy wholesale direct from Latin American makers</h1>
-          <p className="max-w-xl text-lg text-muted">Verified suppliers in Mexico and South America, shipping to US businesses. You see the full price up front, and your payment is held until the order arrives.</p>
+        <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 pb-6 pt-7 sm:px-6 sm:pb-10 sm:pt-16">
+          <h1 className="max-w-3xl text-[32px] leading-[1.08] sm:text-[56px]">Buy wholesale direct from Latin American makers</h1>
+          <p className="max-w-xl text-muted sm:text-lg">Verified suppliers in Mexico and South America, shipping to US businesses. You see the full price up front, and your payment is held until the order arrives.</p>
           <div className="flex flex-wrap gap-3">
-            <Link href="/products" className="btn">Browse products</Link>
-            <Link href="/sell" className="btn-quiet">Become a supplier</Link>
+            <Link href="/products" className="btn max-sm:px-3.5">Browse products</Link>
+            <Link href="/sell" className="btn-quiet max-sm:px-3.5">Become a supplier</Link>
+          </div>
+        </div>
+        {/* Two copies side by side, so the strip can scroll forever without a jump. */}
+        <div aria-hidden className="strip overflow-hidden pb-8">
+          <div className="strip-inner flex w-max">
+            {[...HERO_PHOTOS, ...HERO_PHOTOS].map((src, i) => <Photo key={i} src={src} alt="" className="mr-3 aspect-[4/3] w-44 rounded-2xl sm:mr-4 sm:w-64" />)}
           </div>
         </div>
       </section>
@@ -29,7 +35,7 @@ export default async function Home() {
           <h2 className="text-2xl">Shop by category</h2>
           <ul className="grid grid-cols-2 gap-3 md:grid-cols-4">
             {CATEGORIES.map((c) => (
-              <li key={c}><Link href={`/products?category=${encodeURIComponent(c)}`} className="flex h-full min-h-16 items-center rounded-xl border border-line bg-white p-4 font-semibold text-ink no-underline hover:border-brand">{c}</Link></li>
+              <li key={c}><Link href={`/products?category=${encodeURIComponent(c)}`} className="tile relative flex aspect-[4/3] items-end overflow-hidden rounded-2xl text-white no-underline"><Photo src={CATEGORY_PHOTOS[c]} alt="" className="zoom absolute inset-0 size-full" /><span className="relative w-full bg-gradient-to-t from-black/85 to-transparent p-3 pt-12 font-semibold leading-tight sm:p-4 sm:pt-14">{c}</span></Link></li>
             ))}
           </ul>
         </section>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Form from "next/form";
 import Link from "next/link";
 import { ProductGrid } from "@/components/product-card";
 import { Empty } from "@/components/ui";
@@ -17,7 +18,7 @@ export default async function Products({ searchParams }: { searchParams: Promise
   return (
     <div className="page">
       <h1 className="title">{q ? `Results for "${q}"` : category || "All products"}</h1>
-      <form className="flex flex-wrap items-end gap-3">
+      <Form action="/products" key={`${q}|${category}|${origin}`} className="flex flex-wrap items-end gap-3">
         {q && <input type="hidden" name="q" value={q} />}
         <label className="label">Category
           <select name="category" defaultValue={category} className="field min-w-48"><option value="">All categories</option>{CATEGORIES.map((c) => <option key={c}>{c}</option>)}</select>
@@ -27,7 +28,7 @@ export default async function Products({ searchParams }: { searchParams: Promise
         </label>
         <button className="btn-quiet btn-small">Apply</button>
         {(q || category || origin) && <Link href="/products" className="link py-3">Clear all</Link>}
-      </form>
+      </Form>
       <p className="text-sm text-muted" role="status">{count === 1 ? "1 product" : `${count} products`}</p>
       {products.length ? <ProductGrid products={products} /> : <Empty title="Nothing matches yet" href="/products" action="See all products">Try a different word or category.</Empty>}
       {count > PAGE_SIZE && (

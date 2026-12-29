@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ViewTransition } from "react";
 
 export function Shield({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -19,7 +20,7 @@ export function Verified() {
 }
 
 export function SampleTag() {
-  return <span className="rounded-full bg-gold/30 px-2.5 py-0.5 text-xs font-semibold text-ink">Sample listing</span>;
+  return <span className="rounded-full bg-[#fde9b0] px-2.5 py-0.5 text-xs font-semibold text-ink">Sample</span>;
 }
 
 export function Stars({ rating, count }: { rating: number; count?: number }) {
@@ -41,6 +42,11 @@ export function Empty({ title, children, href, action }: { title: string; childr
   );
 }
 
+// A product's photo that glides from the list to the product page when it's opened.
+export function ProductPhoto({ id, ...photo }: { id: string; src: string | null; alt: string; className?: string }) {
+  return <ViewTransition name={`product-${id}`} share="morph" default="none"><div><Photo {...photo} /></div></ViewTransition>;
+}
+
 export function Photo({ src, alt, className = "" }: { src: string | null; alt: string; className?: string }) {
   if (!src) {
     return (
@@ -49,7 +55,7 @@ export function Photo({ src, alt, className = "" }: { src: string | null; alt: s
       </div>
     );
   }
-  // eslint-disable-next-line @next/next/no-img-element -- photos live on Supabase, already sized for the web
+  // eslint-disable-next-line @next/next/no-img-element -- photos are already sized for the web
   return <img src={src} alt={alt} loading="lazy" className={`object-cover ${className}`} />;
 }
 

@@ -2,6 +2,8 @@
 import { startTransition, useActionState } from "react";
 import type { FormState } from "@/lib/errors";
 
+const PAUSE_MS = 450;
+
 // A form that runs a server action, shows its message, and can't be sent twice by accident.
 export function ActionForm({
   action, submit, busy = "One moment…", className = "", buttonClass = "btn", confirm: question, children, hideOnOk,
@@ -15,8 +17,12 @@ export function ActionForm({
   hideOnOk?: boolean;
   children?: React.ReactNode;
 }) {
-  const [state, run, pending] = useActionState(action, {});
-  if (hideOnOk && state.ok) return <p role="status" className="rounded-lg bg-mint p-4 font-semibold text-brand-dark">{state.ok}</p>;
+  // The short pause lets people see that something happened, even when the server is instant.
+  const [state, run, pending] = useActionState(async (before: FormState, form: FormData) => {
+    const [after] = await Promise.all([action(before, form), new Promise((done) => setTimeout(done, PAUSE_MS))]);
+    return after;
+  }, {});
+  if (hideOnOk && state.ok) return <p role="status" className="pop rounded-lg bg-mint p-4 font-semibold text-brand-dark">{state.ok}</p>;
   return (
     <form
       onSubmit={(e) => {
@@ -30,9 +36,9 @@ export function ActionForm({
       className={`flex flex-col gap-4 ${className}`}
     >
       {children}
-      {state.error && <p role="alert" className="rounded-lg bg-orange-50 p-3 text-sm font-semibold text-rust">{state.error}</p>}
-      {state.ok && <p role="status" className="rounded-lg bg-mint p-3 text-sm font-semibold text-brand-dark">{state.ok}</p>}
-      <button disabled={pending} className={buttonClass}>{pending ? busy : submit}</button>
+      {state.error && <p role="alert" className="pop rounded-lg bg-orange-50 p-3 text-sm font-semibold text-rust">{state.error}</p>}
+      {state.ok && <p role="status" className="pop rounded-lg bg-mint p-3 text-sm font-semibold text-brand-dark">{state.ok}</p>}
+      <button disabled={pending} data-busy={pending || undefined} className={buttonClass}>{pending ? busy : submit}</button>
     </form>
   );
 }

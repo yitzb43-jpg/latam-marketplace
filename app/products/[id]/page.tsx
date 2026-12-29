@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BuyBox } from "@/components/buy-box";
-import { Photo, SampleTag, Shield, Stars, Verified } from "@/components/ui";
+import { ProductPhoto, SampleTag, Shield, Stars, Verified } from "@/components/ui";
 import { COUNTRIES } from "@/lib/config";
 import { day } from "@/lib/format";
 import { getProduct } from "@/lib/queries";
@@ -27,7 +27,10 @@ export default async function ProductPage({ params }: Props) {
       </nav>
       {p.status !== "active" && <p role="status" className="rounded-lg bg-gold/30 p-3 font-semibold">This product is a draft. Only you can see it.</p>}
       <div className="grid items-start gap-8 lg:grid-cols-2">
-        <Photo src={p.image_url} alt={p.title} className="aspect-[4/3] w-full rounded-2xl" />
+        <div className="flex flex-col gap-2">
+          <ProductPhoto id={p.id} src={p.image_url} alt={p.title} className="aspect-[4/3] w-full rounded-2xl" />
+          {p.supplier.is_sample && p.image_url && <p className="text-xs text-muted">Sample product. <Link href="/photo-credits" className="text-muted">Photo credits</Link></p>}
+        </div>
         <div className="flex flex-col gap-5">
           <div className="flex flex-col gap-2">
             <h1 className="title">{p.title}</h1>

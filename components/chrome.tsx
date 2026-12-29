@@ -1,3 +1,4 @@
+import Form from "next/form";
 import Link from "next/link";
 import { logOut } from "@/app/actions/account";
 import { getSession, isAdmin } from "@/lib/auth";
@@ -17,7 +18,7 @@ export function Logo() {
 export async function Header() {
   const session = await getSession();
   const admin = session ? await isAdmin(session.user.id) : false;
-  const item = "py-3 font-semibold text-ink no-underline hover:text-brand";
+  const item = "press py-3 font-semibold text-ink no-underline hover:text-brand";
   return (
     <header className="border-b border-line bg-white">
       {paymentProviderName() === "test" && (
@@ -25,11 +26,11 @@ export async function Header() {
       )}
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-7 gap-y-2 px-4 pt-3 sm:px-6">
         <Logo />
-        <form action="/products" role="search" className="order-last flex w-full overflow-hidden rounded-[10px] border-2 border-brand md:order-none md:w-auto md:flex-1">
+        <Form action="/products" role="search" className="order-last flex w-full overflow-hidden rounded-[10px] border-2 border-brand md:order-none md:w-auto md:flex-1">
           <label htmlFor="search" className="sr-only">Search products</label>
           <input id="search" name="q" type="search" placeholder="Search products" className="h-11 min-w-0 flex-1 px-4 outline-none" />
-          <button className="h-11 bg-brand px-5 font-semibold text-white">Search</button>
-        </form>
+          <button className="press h-11 bg-brand px-5 font-semibold text-white">Search</button>
+        </Form>
         <nav aria-label="Your account" className="flex flex-wrap items-center gap-x-5 text-[15px]">
           {session ? (
             <>
@@ -50,9 +51,9 @@ export async function Header() {
         </nav>
       </div>
       <nav aria-label="Categories" className="mx-auto flex max-w-6xl gap-6 overflow-x-auto whitespace-nowrap px-4 text-sm sm:px-6">
-        <Link href="/products" className="py-3 font-semibold text-ink no-underline">All products</Link>
+        <Link href="/products" className="press py-3 font-semibold text-ink no-underline">All products</Link>
         {CATEGORIES.map((c) => (
-          <Link key={c} href={`/products?category=${encodeURIComponent(c)}`} className="py-3 text-muted no-underline hover:text-brand">{c}</Link>
+          <Link key={c} href={`/products?category=${encodeURIComponent(c)}`} className="press py-3 text-muted no-underline hover:text-brand">{c}</Link>
         ))}
       </nav>
     </header>
@@ -67,6 +68,7 @@ export function Footer() {
         <nav aria-label="Footer" className="flex gap-6">
           <Link href="/how-it-works" className="text-muted">How it works</Link>
           <Link href="/sell" className="text-muted">Become a supplier</Link>
+          <Link href="/photo-credits" className="text-muted">Photo credits</Link>
         </nav>
       </div>
     </footer>

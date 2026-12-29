@@ -16,7 +16,7 @@ export function BuyBox({ productId, variant, inStock, leadTimeDays }: { productI
   const problem =
     inStock < min ? "Out of stock right now." : qty < min ? `The minimum order is ${min}.` : qty > inStock ? `Only ${inStock.toLocaleString("en-US")} in stock.` : null;
   const step = (by: number) => setTyped(String(Math.min(Math.max(min, qty + by), Math.max(min, inStock))));
-  const stepButton = "h-11 w-11 bg-paper text-xl";
+  const stepButton = "h-11 w-11 bg-paper text-xl transition-colors duration-200 active:bg-mint";
 
   return (
     <section aria-label="Price and quantity" className="card flex flex-col gap-5">
@@ -27,7 +27,7 @@ export function BuyBox({ productId, variant, inStock, leadTimeDays }: { productI
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
             {bands.map((b) => (
               <button key={b.min_qty} type="button" onClick={() => setTyped(String(Math.max(min, b.min_qty)))} aria-pressed={b === current}
-                className={`rounded-[10px] border px-3 py-2.5 text-left ${b === current ? "border-brand bg-brand text-white" : "border-line bg-paper"}`}>
+                className={`press rounded-[10px] border px-3 py-2.5 text-left ${b === current ? "border-brand bg-brand text-white" : "border-line bg-paper"}`}>
                 <span className="block text-[13px]">{b.label}</span><b>{money(b.unit_price_cents)}</b>
               </button>
             ))}

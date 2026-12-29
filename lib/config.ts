@@ -12,6 +12,19 @@ export const CATEGORIES = [
   "Machinery and equipment",
 ] as const;
 
+// The picture on each category tile. The files are in public/samples.
+export const CATEGORY_PHOTOS: Record<(typeof CATEGORIES)[number], string> = {
+  "Food and beverages": "/samples/coffee-beans.jpg",
+  "Textiles and apparel": "/samples/fabric.jpg",
+  "Building materials": "/samples/floor-tile.jpg",
+  "Packaging": "/samples/jars.jpg",
+  "Furniture and decor": "/samples/basket.jpg",
+  "Footwear and leather": "/samples/work-boots.jpg",
+  "Auto parts": "/samples/tires.jpg",
+  "Machinery and equipment": "/samples/espresso.jpg",
+};
+export const HERO_PHOTOS = ["throw", "cacao", "western-boots", "cookware", "wall-tile", "chilies", "duffel", "basket", "cushions", "decking"].map((n) => `/samples/${n}.jpg`);
+
 export const COUNTRIES: Record<string, string> = {
   US: "United States",
   MX: "Mexico",

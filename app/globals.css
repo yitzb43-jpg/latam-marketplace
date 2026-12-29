@@ -24,14 +24,53 @@
 }
 
 @layer components {
-  .btn, .btn-quiet, .btn-warn { @apply inline-flex min-h-12 items-center justify-center rounded-[10px] border-2 border-brand bg-brand px-5 py-2.5 text-center font-bold text-white no-underline hover:border-brand-dark hover:bg-brand-dark disabled:cursor-default disabled:opacity-60; }
+  .btn, .btn-quiet, .btn-warn { @apply inline-flex min-h-12 items-center justify-center rounded-[10px] border-2 border-brand bg-brand px-5 py-2.5 text-center font-bold text-white no-underline transition duration-200 ease-out hover:border-brand-dark hover:bg-brand-dark disabled:cursor-default disabled:opacity-60; }
+  .btn:active, .btn-quiet:active, .btn-warn:active { transform: scale(0.96); }
   .btn-quiet { @apply bg-white text-brand hover:bg-mint hover:text-brand-dark; }
   .btn-warn { @apply border-rust bg-white text-rust hover:border-rust hover:bg-orange-50; }
   .btn-small { @apply min-h-11 px-4 py-1.5 text-sm; }
   .card { @apply rounded-2xl border border-line bg-white p-5 sm:p-6; }
-  .field { @apply min-h-11 w-full rounded-lg border border-field bg-white px-3 py-2 font-normal text-ink; }
+  .field { @apply min-h-11 w-full rounded-lg border border-field bg-white px-3 py-2 font-normal text-ink transition-colors duration-200 focus:border-brand; }
   .label { @apply flex flex-col gap-1.5 text-sm font-semibold; }
   .link { @apply font-semibold text-brand underline underline-offset-2 hover:text-brand-dark; }
   .page { @apply mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-6 sm:px-6 sm:pb-16; }
   .title { @apply text-3xl sm:text-[34px] sm:leading-10; }
+}
+
+/* Movement. Change the timings here. People who ask their device for less motion get none of it. */
+@layer components {
+  .press { transition: transform 150ms ease-out, color 200ms ease-out, background-color 200ms ease-out; }
+  .press:active { transform: scale(0.95); }
+  .tile { transition: transform 220ms ease-out, border-color 220ms ease-out, box-shadow 220ms ease-out; }
+  .tile .zoom { transition: transform 500ms ease-out; }
+  .tile:active, .tile[data-busy] { transform: scale(0.97); }
+  @media (hover: hover) {
+    .tile:hover { border-color: var(--color-brand); box-shadow: 0 10px 24px rgb(18 38 31 / 0.12); transform: translateY(-3px); }
+    .tile:hover .zoom { transform: scale(1.05); }
+  }
+  .btn[data-busy]::after, .btn-quiet[data-busy]::after, .btn-warn[data-busy]::after {
+    content: ""; width: 1em; height: 1em; margin-left: 0.6em; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: spin 700ms linear infinite;
+  }
+  .pop { animation: rise 260ms ease-out both; }
+  .stagger > * { animation: rise 380ms ease-out both; }
+  .stagger > :nth-child(4n + 2) { animation-delay: 50ms; }
+  .stagger > :nth-child(4n + 3) { animation-delay: 100ms; }
+  .stagger > :nth-child(4n) { animation-delay: 150ms; }
+  .strip-inner { animation: strip 60s linear infinite; }
+  .moving-bar { position: fixed; inset: 0 0 auto; z-index: 50; height: 3px; background: var(--color-gold); outline: 1px solid var(--color-brand); transform: scaleX(0); transform-origin: left; opacity: 0; pointer-events: none; transition: opacity 250ms ease-out; }
+  html[data-moving] .moving-bar { opacity: 1; animation: load 8s cubic-bezier(0.1, 0.8, 0.2, 1) both; }
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+@keyframes strip { to { transform: translateX(-50%); } }
+@keyframes load { from { transform: scaleX(0.05); } to { transform: scaleX(0.95); } }
+@keyframes fade-out { to { opacity: 0; } }
+
+/* The change from one page to the next. */
+::view-transition-old(.page-swap) { animation: fade-out 140ms ease-out both; }
+::view-transition-new(.page-swap) { animation: rise 260ms ease-out 100ms both; }
+::view-transition-group(.morph) { animation-duration: 340ms; animation-timing-function: ease-in-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after, ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 1ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
 }

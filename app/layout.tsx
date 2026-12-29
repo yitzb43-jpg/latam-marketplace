@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
+import { Suspense, ViewTransition } from "react";
 import { Footer, Header } from "@/components/chrome";
+import { MovingOn } from "@/components/moving-on";
 import { SITE_NAME, siteUrl } from "@/lib/config";
 import "./globals.css";
 
@@ -20,8 +22,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${inter.variable} ${grotesk.variable} antialiased`}>
       <body className="flex min-h-screen flex-col">
         <a href="#main" className="sr-only focus:not-sr-only focus:p-3">Skip to content</a>
+        <Suspense><MovingOn /></Suspense>
         <Header />
-        <main id="main" className="flex-1">{children}</main>
+        <main id="main" className="flex-1"><ViewTransition default="page-swap"><div>{children}</div></ViewTransition></main>
         <Footer />
       </body>
     </html>
