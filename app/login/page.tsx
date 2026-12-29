@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/link";
 import { logIn } from "@/app/actions/account";
 import { ActionForm } from "@/components/action-form";
 import { safeNext } from "@/lib/auth";

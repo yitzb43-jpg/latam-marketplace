@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/link";
 import { money, orderName, ORDER_STATUS } from "@/lib/format";
 import type { OrderDetail } from "@/lib/queries";
 import { Photo } from "./ui";

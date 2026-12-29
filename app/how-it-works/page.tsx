@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/link";
 import { getT, titled } from "@/lib/i18n/server";
 
 export const generateMetadata = titled("How it works");

@@ -8,6 +8,8 @@ import { friendly, type FormState } from "@/lib/errors";
 import { toCents, toInt } from "@/lib/format";
 import { payments } from "@/lib/payments";
 import { handlePaymentEvent } from "@/lib/payments/handle-event";
+import { largeFile, PHOTO_BUCKET, smallFile } from "@/lib/photos";
+import { isId } from "@/lib/queries";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 
 const text = (f: FormData, name: string, max = 200) => String(f.get(name) ?? "").trim().slice(0, max);
@@ -48,17 +50,15 @@ export async function saveProduct(_: FormState, form: FormData): Promise<FormSta
   }
 
   let image_url: string | null = null;
-  const photo = form.get("photo");
-  if (photo instanceof File && photo.size > 0) {
-    if (photo.size > 4 * 1024 * 1024) return { error: "That photo is too big. Please use one under 4 MB." };
-    const bytes = new Uint8Array(await photo.arrayBuffer());
-    const type = imageType(bytes);
-    if (!type) return { error: "Please use a JPG, PNG or WebP photo." };
-    const path = `${company.id}/${crypto.randomUUID()}.${type}`;
-    const bucket = supabaseAdmin().storage.from("product-images");
-    const { error } = await bucket.upload(path, bytes, { contentType: `image/${type}`, cacheControl: "31536000" });
-    if (error) return { error: friendly(error) };
-    image_url = bucket.getPublicUrl(path).data.publicUrl;
+  const photo = text(form, "photo");
+  if (photo) {
+    // Only a photo this supplier has just uploaded.
+    const [folder, name, ...rest] = photo.split("/");
+    if (folder !== company.id || !isId(name) || rest.length) return { error: "Please choose the photo again." };
+    const bucket = supabaseAdmin().storage.from(PHOTO_BUCKET);
+    const found = await Promise.all([largeFile(photo), smallFile(photo)].map((path) => bucket.exists(path)));
+    if (!found.every((f) => f.data)) return { error: "Please choose the photo again." };
+    image_url = bucket.getPublicUrl(largeFile(photo)).data.publicUrl;
   }
 
   try {
@@ -79,13 +79,15 @@ export async function saveProduct(_: FormState, form: FormData): Promise<FormSta
   redirect("/supplier/products?saved=1");
 }
 
-// The file's own first bytes decide what it is, not its name.
-function imageType(b: Uint8Array): "jpeg" | "png" | "webp" | null {
-  const ascii = (from: number, to: number) => String.fromCharCode(...b.slice(from, to));
-  if (b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return "jpeg";
-  if (b[0] === 0x89 && ascii(1, 4) === "PNG") return "png";
-  if (ascii(0, 4) === "RIFF" && ascii(8, 12) === "WEBP") return "webp";
-  return null;
+// Gives the browser two one-time addresses to send a photo to. The storage bucket itself refuses
+// anything over 4 MB or that isn't a picture.
+export async function preparePhotoUpload(): Promise<{ name: string; large: string; small: string } | { error: string }> {
+  const { company } = await requireSupplier();
+  const name = `${company.id}/${crypto.randomUUID()}`;
+  const bucket = supabaseAdmin().storage.from(PHOTO_BUCKET);
+  const [large, small] = await Promise.all([bucket.createSignedUploadUrl(largeFile(name)), bucket.createSignedUploadUrl(smallFile(name))]);
+  if (large.error || small.error) return { error: friendly(large.error ?? small.error) };
+  return { name, large: large.data.signedUrl, small: small.data.signedUrl };
 }
 
 export async function changeStock(_: FormState, form: FormData): Promise<FormState> {

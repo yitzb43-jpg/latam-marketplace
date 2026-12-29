@@ -1,6 +1,7 @@
-import Link from "next/link";
+import Link from "@/components/link";
 import { ViewTransition } from "react";
 import { getT } from "@/lib/i18n/server";
+import { smallPhoto } from "@/lib/photos";
 
 export { Lines } from "./lines";
 
@@ -47,11 +48,12 @@ export function Empty({ title, children, href, action }: { title: string; childr
 }
 
 // A product's photo that glides from the list to the product page when it's opened.
-export function ProductPhoto({ id, ...photo }: { id: string; src: string | null; alt: string; className?: string }) {
+export function ProductPhoto({ id, ...photo }: { id: string; src: string | null; alt: string; className?: string; large?: boolean }) {
   return <ViewTransition name={`product-${id}`} share="morph" default="none"><div><Photo {...photo} /></div></ViewTransition>;
 }
 
-export async function Photo({ src, alt, className = "" }: { src: string | null; alt: string; className?: string }) {
+// Shows the small copy unless asked for the large one.
+export async function Photo({ src, alt, className = "", large = false }: { src: string | null; alt: string; className?: string; large?: boolean }) {
   const t = await getT();
   if (!src) {
     return (
@@ -61,5 +63,5 @@ export async function Photo({ src, alt, className = "" }: { src: string | null; 
     );
   }
   // eslint-disable-next-line @next/next/no-img-element -- photos are already sized for the web
-  return <img src={src} alt={alt} loading="lazy" className={`object-cover ${className}`} />;
+  return <img src={large ? src : smallPhoto(src)} alt={alt} loading="lazy" className={`object-cover ${className}`} />;
 }

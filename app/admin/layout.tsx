@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/link";
 import { requireAdmin } from "@/lib/auth";
 import { getT } from "@/lib/i18n/server";
 

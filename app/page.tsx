@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/link";
 import { ProductGrid } from "@/components/product-card";
 import { Empty, Photo } from "@/components/ui";
 import { CATEGORIES, CATEGORY_PHOTOS, HERO_PHOTOS } from "@/lib/config";

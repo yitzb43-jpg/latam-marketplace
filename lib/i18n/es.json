@@ -193,7 +193,6 @@
  "The product": "El producto",
  "Name": "Nombre",
  "Whole bean coffee, medium roast": "Café en grano, tueste medio",
- "Photo (JPG, PNG or WebP, up to 4 MB)": "Foto (JPG, PNG o WebP, hasta 4 MB)",
  "Leave empty to keep the current photo.": "Déjalo vacío para conservar la foto actual.",
  "Description": "Descripción",
  "Materials, sizes, certifications, how it's packed": "Materiales, tamaños, certificaciones, cómo se empaca",
@@ -609,8 +608,6 @@
  "Please check the minimum order, days to ship and stock numbers.": "Revisa el pedido mínimo, los días de envío y las existencias.",
  "Each volume price needs a quantity (2 or more) and a price.": "Cada precio por volumen necesita una cantidad (2 o más) y un precio.",
  "Volume prices should get lower as the quantity goes up.": "Los precios por volumen deben bajar cuando sube la cantidad.",
- "That photo is too big. Please use one under 4 MB.": "Esa foto pesa demasiado. Usa una de menos de 4 MB.",
- "Please use a JPG, PNG or WebP photo.": "Usa una foto JPG, PNG o WebP.",
  "Enter how many to add, or a minus number to take away.": "Escribe cuántos agregar, o un número negativo para quitar.",
  "Stock updated.": "Existencias actualizadas.",
  "Only the owner or an admin can set up payouts.": "Solo el dueño o un administrador puede configurar los pagos.",
@@ -621,5 +618,12 @@
  "Name shown on the site": "Nombre que se muestra en el sitio",
  "About your business": "Sobre tu empresa",
  "Something went wrong on our side. Please try again.": "Algo salió mal de nuestro lado. Inténtalo de nuevo.",
- "That change isn't allowed: stock can't go below what buyers have already reserved.": "Ese cambio no se permite: las existencias no pueden quedar por debajo de lo que los compradores ya reservaron."
+ "That change isn't allowed: stock can't go below what buyers have already reserved.": "Ese cambio no se permite: las existencias no pueden quedar por debajo de lo que los compradores ya reservaron.",
+ "Photo": "Foto",
+ "Your photo is still uploading. Please wait a moment.": "Tu foto todavía se está subiendo. Espera un momento.",
+ "Uploading your photo…": "Subiendo tu foto…",
+ "Photo ready. Save the product to use it.": "Foto lista. Guarda el producto para usarla.",
+ "That photo didn't work. Please try again or pick another one.": "Esa foto no funcionó. Inténtalo de nuevo o elige otra.",
+ "Any size is fine. We make it smaller for you.": "Cualquier tamaño sirve. Nosotros la reducimos.",
+ "Please choose the photo again.": "Elige la foto de nuevo."
 }

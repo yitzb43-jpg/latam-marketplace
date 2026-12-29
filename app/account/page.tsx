@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/link";
 import { updateCompany } from "@/app/actions/account";
 import { ActionForm } from "@/components/action-form";
 import { requireCompany } from "@/lib/auth";

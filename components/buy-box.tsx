@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import Link from "@/components/link";
 import { useState } from "react";
 import { money } from "@/lib/format";
 import { priceBands, priceFor } from "@/lib/pricing";

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/link";
 import { COUNTRIES } from "@/lib/config";
 import { money } from "@/lib/format";
 import type { ListedProduct } from "@/lib/queries";

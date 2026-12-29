@@ -5,6 +5,8 @@ import { NextResponse, type NextRequest } from "next/server";
 
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
+  // Visitors who aren't logged in have nothing to refresh.
+  if (!request.cookies.getAll().some((c) => c.name.startsWith("sb-"))) return response;
   const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
@@ -19,7 +21,8 @@ export async function proxy(request: NextRequest) {
       },
     },
   );
-  await supabase.auth.getUser();
+  // Renews the login when it's about to run out. Only contacts Supabase when it has to.
+  await supabase.auth.getSession();
   return response;
 }
 

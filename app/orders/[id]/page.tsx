@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/link";
 import { cancelPaid, confirmDelivery, leaveReview, reportProblem, shipOrder } from "@/app/actions/orders";
 import { buyAgain } from "@/app/actions/cart";
 import { ActionForm } from "@/components/action-form";

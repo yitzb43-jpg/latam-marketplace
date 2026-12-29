@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/link";
 import { changeStock } from "@/app/actions/supplier";
 import { ActionForm } from "@/components/action-form";
 import { Empty, Photo } from "@/components/ui";

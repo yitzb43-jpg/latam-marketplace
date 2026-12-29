@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/link";
 import { notFound } from "next/navigation";
 import { closeQuote, sendOffer } from "@/app/actions/quotes";
 import { ActionForm } from "@/components/action-form";

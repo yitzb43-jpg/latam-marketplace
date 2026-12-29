@@ -3,6 +3,7 @@ import { CATEGORIES, COUNTRIES } from "@/lib/config";
 import { fromCents } from "@/lib/format";
 import type { ListedProduct, Variant } from "@/lib/queries";
 import { ActionForm } from "./action-form";
+import { PhotoField } from "./photo-field";
 import { getT } from "@/lib/i18n/server";
 
 export async function ProductForm({ product: p, variant: v, country }: { product?: ListedProduct; variant?: Variant; country: string }) {
@@ -14,7 +15,7 @@ export async function ProductForm({ product: p, variant: v, country }: { product
       <section className="card flex flex-col gap-4">
         <h2 className="text-xl">{t("The product")}</h2>
         <label className="label">{t("Name")}<input name="title" required defaultValue={p?.title} placeholder={t("Whole bean coffee, medium roast")} className="field" /></label>
-        <label className="label">{t("Photo (JPG, PNG or WebP, up to 4 MB)")}<input name="photo" type="file" accept="image/jpeg,image/png,image/webp" className="field" />{p?.image_url && <span className="font-normal text-muted">{t("Leave empty to keep the current photo.")}</span>}</label>
+        <PhotoField current={p?.image_url ?? null} />
         <label className="label">{t("Description")}<textarea name="description" rows={5} maxLength={5000} defaultValue={p?.description ?? ""} placeholder={t("Materials, sizes, certifications, how it's packed")} className="field" /></label>
         <div className="grid gap-4 sm:grid-cols-2">
           <label className="label">{t("Category")}<select name="category" required defaultValue={p?.category ?? ""} className="field"><option value="">{t("Choose")}</option>{CATEGORIES.map((c) => <option key={c} value={c}>{t(c)}</option>)}</select></label>

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/link";
 import { Empty } from "@/components/ui";
 import { requireCompany } from "@/lib/auth";
 import { money, QUOTE_STATUS } from "@/lib/format";

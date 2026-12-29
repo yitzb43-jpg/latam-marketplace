@@ -86,6 +86,15 @@ Make yourself an admin (use the email you signed up with, in lower case):
   `node tests/spanish.mjs` lists anything missing; CI runs it. What suppliers and buyers type is
   shown as typed. Supabase's own sign-up and password emails are edited in its dashboard.
 
+## Keeping hosting cheap
+
+- **Netlify's free plan** has 300 credits a month; when they run out the site pauses. Each production
+  deploy costs 15, each GB sent 20, each GB-hour of code 10. So: batch changes into few deploys.
+- Public pages are kept by Netlify for a minute for people who aren't logged in (`next.config.ts`).
+- Links load when tapped, not in the background: import `Link` from `components/link.tsx`.
+- **Photos** (`components/photo-field.tsx`, `lib/photos.ts`): shrunk in the browser and sent straight
+  to Supabase Storage as a large and a small copy; they never pass through Netlify.
+
 ## Before taking real money
 
 - Stripe: create the account, turn on Connect, set the four Stripe values in `.env.example`, set

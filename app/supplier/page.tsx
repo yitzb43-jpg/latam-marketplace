@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/link";
 import { OrderList } from "@/components/order-list";
 import { requireSupplier } from "@/lib/auth";
 import { money } from "@/lib/format";

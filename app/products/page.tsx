@@ -1,5 +1,5 @@
 import Form from "next/form";
-import Link from "next/link";
+import Link from "@/components/link";
 import { ProductGrid } from "@/components/product-card";
 import { Empty } from "@/components/ui";
 import { CATEGORIES, COUNTRIES, SUPPLIER_COUNTRIES } from "@/lib/config";

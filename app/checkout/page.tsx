@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/link";
 import { redirect } from "next/navigation";
 import { checkout } from "@/app/actions/orders";
 import { ActionForm } from "@/components/action-form";

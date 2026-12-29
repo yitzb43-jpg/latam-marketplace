@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/link";
 import { CartQuantity } from "@/components/cart-line";
 import { Empty, Lines, Photo, Shield } from "@/components/ui";
 import { loadCart, type CartLine } from "@/lib/cart";

@@ -1,5 +1,5 @@
 import Form from "next/form";
-import Link from "next/link";
+import Link from "@/components/link";
 import { logOut } from "@/app/actions/account";
 import { setLanguage } from "@/app/actions/language";
 import { LANGUAGES } from "@/lib/i18n/translate";
@@ -36,7 +36,7 @@ export async function Header() {
           <form action={setLanguage}>{Object.entries(LANGUAGES).filter(([lang]) => lang !== t.lang).map(([lang, name]) => <button key={lang} name="lang" value={lang} lang={lang} className={item}>{name}</button>)}</form>
           <Link href="/cart" className={item}>{t("Cart")}{inCart > 0 && <span className="pop ml-1.5 rounded-full bg-gold px-2 py-0.5 text-xs font-bold">{inCart}</span>}</Link>
         </div>
-        <Form action="/products" role="search" className="order-last flex w-full overflow-hidden rounded-[10px] border-2 border-brand md:order-none md:w-auto md:flex-1">
+        <Form action="/products" prefetch={false} role="search" className="order-last flex w-full overflow-hidden rounded-[10px] border-2 border-brand md:order-none md:w-auto md:flex-1">
           <label htmlFor="search" className="sr-only">{t("Search products")}</label>
           <input id="search" name="q" type="search" placeholder={t("Search products")} className="h-11 min-w-0 flex-1 px-4 outline-none" />
           <button className="press h-11 bg-brand px-5 font-semibold text-white">{t("Search")}</button>

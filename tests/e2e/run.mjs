@@ -93,7 +93,8 @@ try {
   await supplier.locator("[name=shipping_per_unit]").fill("1.50");
   await supplier.locator("[name=stock]").fill("30");
   const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==", "base64");
-  await supplier.locator("[name=photo]").setInputFiles({ name: "photo.png", mimeType: "image/png", buffer: png });
+  await supplier.getByLabel("Photo").setInputFiles({ name: "photo.png", mimeType: "image/png", buffer: png });
+  await supplier.sees("Photo ready.");
   await supplier.press_("Save product");
   await supplier.sees("Volume prices should get lower");
   assert.equal(await supplier.getByLabel("Name").inputValue(), title);
@@ -101,7 +102,13 @@ try {
   await supplier.press_("Save product");
   await supplier.sees("Product saved.");
   const product = sql(`select id from products where title = '${title}'`);
-  assert.match(sql(`select image_url from products where id = '${product}'`), /product-images/);
+  const photo = sql(`select image_url from products where id = '${product}'`);
+  assert.match(photo, /product-images.*-large\.jpg$/);
+  for (const url of [photo, photo.replace("-large", "-small")]) {
+    const got = await fetch(url);
+    assert.equal(got.headers.get("content-type"), "image/jpeg");
+    assert.match(got.headers.get("cache-control"), /max-age=31536000/);
+  }
 
   say("buyers can't see it until an admin approves the supplier");
   const missing = await other.go(`/products/${product}`);
