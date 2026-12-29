@@ -1,0 +1,16 @@
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Runs the Next.js pages and API routes on Netlify. Without it every page is a 404.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
+# Sample photos rarely change, so browsers keep them for 30 days.
+[[headers]]
+  for = "/samples/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"

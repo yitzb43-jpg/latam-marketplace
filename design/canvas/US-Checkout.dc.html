@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Checkout</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#0B5D4E}a:hover{color:#084638}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #12261F; background: #F7F9F8; font-size: 16px; line-height: 1.5; min-height: 100%">
+<header style="border-bottom: 1px solid #DCE3DE; background: #FFFFFF">
+<div style="max-width: 1200px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px">
+<a href="US-Product.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #12261F">
+<span aria-hidden="true" style="width: 36px; height: 36px; border-radius: 9px; background: #0B5D4E; display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F5B301" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l8-4 8 4-8 4-8-4z"></path><path d="M4 8v8l8 4 8-4V8"></path></svg>
+</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; letter-spacing: -0.01em">[Your Brand]</span>
+</a>
+<form role="search" style="flex: 999 1 380px; min-width: 0; display: flex; border: 2px solid #0B5D4E; border-radius: 10px; overflow: hidden">
+<label for="q-c" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search products or suppliers</label>
+<input id="q-c" type="search" placeholder="Search products or suppliers" style="flex: 1 1 auto; min-width: 0; border: 0; outline: 0; padding: 0 16px; height: 44px; font: inherit; color: #12261F">
+<button type="submit" style="border: 0; background: #0B5D4E; color: #FFFFFF; font: inherit; font-weight: 600; padding: 0 20px; height: 44px; cursor: pointer">Search</button>
+</form>
+<div style="display: flex; align-items: center; gap: 16px">
+<a href="US-Order.dc.html" style="color: #12261F; text-decoration: none; font-weight: 600; padding: 12px 4px">My orders</a>
+<a href="#account" style="color: #12261F; text-decoration: none; font-weight: 600; padding: 12px 4px">Account</a>
+</div>
+</div>
+</header>
+<main style="max-width: 1100px; margin: 0 auto; padding: 24px 24px 64px; display: flex; flex-direction: column; gap: 20px">
+<a href="US-Product.dc.html" style="font-size: 14px; padding: 8px 0">← Back to product</a>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 32px; line-height: 40px; font-weight: 700">Checkout</h1>
+<div role="status" style="display: flex; align-items: center; gap: 8px; background: #FFF3CC; color: #6B4A00; border-radius: 10px; padding: 12px 16px; font-size: 15px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg> <span><b>Your 12 bags are set aside for you for 14:52.</b> No one else can buy them while you check out.</span></div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+
+<section style="background: #FFFFFF; border: 1px solid #DCE3DE; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: 20px; line-height: 28px">1. Where should it go?</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Business name<input value="Corner Cafe LLC" style="height: 44px; border: 1px solid #B9C4BE; border-radius: 8px; padding: 0 12px; font: inherit; font-weight: 400"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Contact phone<input value="(305) 555-0142" style="height: 44px; border: 1px solid #B9C4BE; border-radius: 8px; padding: 0 12px; font: inherit; font-weight: 400"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; grid-column: span 2">Street address<input value="120 Brickell Ave" style="height: 44px; border: 1px solid #B9C4BE; border-radius: 8px; padding: 0 12px; font: inherit; font-weight: 400"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">City<input value="Miami" style="height: 44px; border: 1px solid #B9C4BE; border-radius: 8px; padding: 0 12px; font: inherit; font-weight: 400"></label>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">State<input value="FL" style="height: 44px; border: 1px solid #B9C4BE; border-radius: 8px; padding: 0 12px; font: inherit; font-weight: 400"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">ZIP<input value="33101" style="height: 44px; border: 1px solid #B9C4BE; border-radius: 8px; padding: 0 12px; font: inherit; font-weight: 400"></label>
+</div>
+</div>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #DCE3DE; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: 20px; line-height: 28px">2. How do you want to pay?</h2>
+<div role="radiogroup" aria-label="Payment method" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<button type="button" role="radio" aria-checked="{{cardOn}}" onClick="{{pickCard}}" style="{{cardStyle}}"><b>Card</b><span style="font-size: 13px; color: #51615B">Visa, Mastercard, Amex</span></button>
+<button type="button" role="radio" aria-checked="{{bankOn}}" onClick="{{pickBank}}" style="{{bankStyle}}"><b>Bank account (ACH)</b><span style="font-size: 13px; color: #51615B">Takes 3 to 4 business days to clear</span></button>
+</div>
+<sc-if value="{{cardOn}}" hint-placeholder-val="{{ true }}">
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; grid-column: span 3">Card number<input placeholder="1234 1234 1234 1234" style="height: 44px; border: 1px solid #B9C4BE; border-radius: 8px; padding: 0 12px; font: inherit; font-weight: 400"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Expiry<input placeholder="MM / YY" style="height: 44px; border: 1px solid #B9C4BE; border-radius: 8px; padding: 0 12px; font: inherit; font-weight: 400"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">CVC<input placeholder="123" style="height: 44px; border: 1px solid #B9C4BE; border-radius: 8px; padding: 0 12px; font: inherit; font-weight: 400"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">ZIP<input value="33101" style="height: 44px; border: 1px solid #B9C4BE; border-radius: 8px; padding: 0 12px; font: inherit; font-weight: 400"></label>
+</div>
+</sc-if>
+<sc-if value="{{bankOn}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; font-size: 14px; color: #3D4A45">You'll connect your bank securely in the next step. Your bags stay set aside until the transfer clears.</p>
+</sc-if>
+<span style="font-size: 13px; color: #51615B">Payments are processed by Stripe. We never see or store your card number.</span>
+</section>
+</div>
+
+<aside style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<section style="background: #FFFFFF; border: 1px solid #DCE3DE; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: 20px; line-height: 28px">Order summary</h2>
+<div style="display: flex; gap: 12px; align-items: center">
+<div data-picture-slot style="width: 64px; height: 64px; flex: none; background: #E3EEEA; border-radius: 10px; font-size: 11px; display: flex; align-items: center; justify-content: center; color: #3D4A45">Photo</div>
+<div style="display: flex; flex-direction: column"><b style="font-size: 15px">Whole bean coffee, 5 lb</b><span style="font-size: 14px; color: #51615B">Finca Sur · 12 bags</span></div>
+</div>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; font-size: 15px">
+<span>12 × $45.00 (10+ price)</span><span style="text-align: right">$540.00</span>
+<span>Shipping, ground, 3 to 5 days</span><span style="text-align: right">$30.00</span>
+<span>Marketplace fees</span><span style="text-align: right; color: #0B5D4E; font-weight: 600">$0.00</span>
+<span>Sales tax (coffee beans are tax-exempt in FL)</span><span style="text-align: right">$0.00</span>
+<span style="font-weight: 700; font-size: 20px; border-top: 1px solid #DCE3DE; padding-top: 12px">Total</span><span style="font-weight: 700; font-size: 20px; text-align: right; border-top: 1px solid #DCE3DE; padding-top: 12px">$570.00</span>
+</div>
+<a href="US-Order.dc.html" style="text-align: center; background: #0B5D4E; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 17px; padding: 16px 20px; border-radius: 10px">Pay $570.00</a>
+<span style="font-size: 13px; color: #51615B; text-align: center">The amount on this button is exactly what you'll be charged.</span>
+</section>
+<div style="display: flex; gap: 12px; align-items: flex-start; background: #E3EEEA; border-radius: 12px; padding: 16px; color: #084638">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6l8-3z"></path><path d="M8.5 12l2.5 2.5 4.5-5"></path></svg>
+<div style="display: flex; flex-direction: column; gap: 2px"><b>Protected until delivery</b><span style="font-size: 14px; line-height: 22px; color: #12261F">Finca Sur is paid only after you confirm the order arrived as described.</span></div>
+</div>
+</aside>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1180}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { method: 'card' }; }
+  renderVals() {
+    const card = this.state.method === 'card';
+    const base = 'display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; padding: 14px 16px; border-radius: 10px; font: inherit; color: #12261F; cursor: pointer; ';
+    const on = base + 'background: #F4F9F7; border: 2px solid #0B5D4E';
+    const off = base + 'background: #FFFFFF; border: 2px solid #DCE3DE';
+    return {
+      cardOn: card,
+      bankOn: !card,
+      cardStyle: card ? on : off,
+      bankStyle: card ? off : on,
+      pickCard: () => this.setState({ method: 'card' }),
+      pickBank: () => this.setState({ method: 'bank' })
+    };
+  }
+}
+</script>
+</body>
+</html>

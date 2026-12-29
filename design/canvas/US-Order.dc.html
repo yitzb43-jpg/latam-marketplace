@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Order tracking</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#0B5D4E}a:hover{color:#084638}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #12261F; background: #F7F9F8; font-size: 16px; line-height: 1.5; min-height: 100%">
+<header style="border-bottom: 1px solid #DCE3DE; background: #FFFFFF">
+<div style="max-width: 1200px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px">
+<a href="US-Product.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #12261F">
+<span aria-hidden="true" style="width: 36px; height: 36px; border-radius: 9px; background: #0B5D4E; display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F5B301" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l8-4 8 4-8 4-8-4z"></path><path d="M4 8v8l8 4 8-4V8"></path></svg>
+</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; letter-spacing: -0.01em">[Your Brand]</span>
+</a>
+<form role="search" style="flex: 999 1 380px; min-width: 0; display: flex; border: 2px solid #0B5D4E; border-radius: 10px; overflow: hidden">
+<label for="q-o" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search products or suppliers</label>
+<input id="q-o" type="search" placeholder="Search products or suppliers" style="flex: 1 1 auto; min-width: 0; border: 0; outline: 0; padding: 0 16px; height: 44px; font: inherit; color: #12261F">
+<button type="submit" style="border: 0; background: #0B5D4E; color: #FFFFFF; font: inherit; font-weight: 600; padding: 0 20px; height: 44px; cursor: pointer">Search</button>
+</form>
+<div style="display: flex; align-items: center; gap: 16px">
+<a href="US-Order.dc.html" style="color: #12261F; text-decoration: none; font-weight: 600; padding: 12px 4px">My orders</a>
+<a href="#account" style="color: #12261F; text-decoration: none; font-weight: 600; padding: 12px 4px">Account</a>
+</div>
+</div>
+</header>
+<main style="max-width: 1000px; margin: 0 auto; padding: 24px 24px 64px; display: flex; flex-direction: column; gap: 20px">
+<a href="#orders" style="font-size: 14px; padding: 8px 0">← All orders</a>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px">
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 32px; line-height: 40px; font-weight: 700">Order #10482</h1>
+<span style="color: #51615B">Placed Dec 14 · Finca Sur · $570.00</span>
+</div>
+
+<section aria-label="Order progress" style="background: #FFFFFF; border: 1px solid #DCE3DE; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 20px">
+<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="4">
+<li style="display: flex; flex-direction: column; gap: 8px">
+<div style="{{s.bar}}"></div>
+<b style="{{s.titleStyle}}">{{s.title}}</b>
+<span style="font-size: 13px; line-height: 20px; color: #51615B">{{s.note}}</span>
+</li>
+</sc-for>
+</ol>
+
+<sc-if value="{{waiting}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 12px; border-top: 1px solid #DCE3DE; padding-top: 20px">
+<b style="font-size: 18px">Has your order arrived?</b>
+<span style="font-size: 15px; color: #3D4A45">Tracking shows it was delivered today. Check it over, then confirm. If you don't respond, we'll confirm for you on Dec 24.</span>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<button type="button" onClick="{{confirm}}" style="flex: 1 1 220px; background: #0B5D4E; color: #FFFFFF; border: 0; font: inherit; font-weight: 700; padding: 14px 20px; border-radius: 10px; cursor: pointer">Yes, everything's good</button>
+<button type="button" style="flex: 1 1 220px; background: #FFFFFF; color: #8A3B12; border: 2px solid #8A3B12; font: inherit; font-weight: 700; padding: 12px 20px; border-radius: 10px; cursor: pointer">Something's wrong</button>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{done}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="border-top: 1px solid #DCE3DE; padding-top: 20px; display: flex; flex-direction: column; gap: 4px">
+<b style="font-size: 18px; color: #0B5D4E">Thanks! Finca Sur is being paid.</b>
+<span style="font-size: 15px; color: #3D4A45">You can still report a problem within 14 days if something turns up later. <a href="#reorder">Buy again</a></span>
+</div>
+</sc-if>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<section style="flex: 1 1 380px; min-width: 0; background: #FFFFFF; border: 1px solid #DCE3DE; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 20px; line-height: 28px">What you paid</h2>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; font-size: 15px">
+<span>12 × $45.00 whole bean coffee, 5 lb</span><span style="text-align: right">$540.00</span>
+<span>Shipping</span><span style="text-align: right">$30.00</span>
+<span>Marketplace fees</span><span style="text-align: right">$0.00</span>
+<span style="font-weight: 700; border-top: 1px solid #DCE3DE; padding-top: 8px">Total charged</span><span style="font-weight: 700; text-align: right; border-top: 1px solid #DCE3DE; padding-top: 8px">$570.00</span>
+</div>
+<a href="#receipt" style="font-size: 14px">Download receipt</a>
+</section>
+<section style="flex: 1 1 380px; min-width: 0; background: #FFFFFF; border: 1px solid #DCE3DE; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 20px; line-height: 28px">Shipping</h2>
+<span style="font-size: 15px">Ground freight · tracking <a href="#tracking">1Z 999 AA1 0123 4567 84</a></span>
+<span style="font-size: 15px; color: #51615B">Corner Cafe LLC, 120 Brickell Ave, Miami, FL 33101</span>
+<a href="#message" style="font-size: 14px">Message Finca Sur</a>
+</section>
+</div>
+
+<div style="display: flex; gap: 12px; align-items: flex-start; background: #E3EEEA; border-radius: 12px; padding: 16px; color: #084638">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6l8-3z"></path><path d="M8.5 12l2.5 2.5 4.5-5"></path></svg>
+<div style="display: flex; flex-direction: column; gap: 2px"><b>{{protectTitle}}</b><span style="font-size: 14px; line-height: 22px; color: #12261F">{{protectText}}</span></div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { confirmed: false }; }
+  renderVals() {
+    const ok = this.state.confirmed;
+    const done = 'height: 6px; border-radius: 3px; background: #0B5D4E';
+    const todo = 'height: 6px; border-radius: 3px; background: #DCE3DE';
+    const steps = [
+      { title: 'Paid', note: 'Dec 14. Your $570.00 is held safely.', on: true },
+      { title: 'Shipped', note: 'Dec 15 from Miami, FL', on: true },
+      { title: 'Delivered', note: ok ? 'Confirmed by you' : 'Waiting for you to confirm', on: true },
+      { title: 'Supplier paid', note: ok ? 'Payment released to Finca Sur' : 'After you confirm', on: ok }
+    ];
+    return {
+      waiting: !ok,
+      done: ok,
+      confirm: () => this.setState({ confirmed: true }),
+      protectTitle: ok ? 'Payment released' : 'Your $570.00 is protected',
+      protectText: ok
+        ? 'The supplier has been paid. Problems found later can still be reported within 14 days.'
+        : 'We are holding your payment. Finca Sur gets paid only after you confirm the order arrived as described.',
+      steps: steps.map((s) => ({
+        title: s.title,
+        note: s.note,
+        bar: s.on ? done : todo,
+        titleStyle: s.on ? 'font-size: 15px; color: #12261F' : 'font-size: 15px; color: #51615B'
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>
