@@ -2,6 +2,8 @@
 import { refresh } from "next/cache";
 import { requireAdmin } from "@/lib/auth";
 import { rpc } from "@/lib/db";
+import { emailSoon } from "@/lib/email";
+import { getT } from "@/lib/i18n/server";
 import { friendly, type FormState } from "@/lib/errors";
 import { toInt } from "@/lib/format";
 import { payOutSupplier, refundOrder, settleDueOrders } from "@/lib/services/orders";
@@ -13,6 +15,7 @@ export async function setVerification(form: FormData) {
   if (!["pending", "verified", "rejected"].includes(verification)) return;
   const { error } = await supabaseAdmin().from("companies").update({ verification }).eq("id", String(form.get("company")));
   if (error) throw error;
+  emailSoon();
   refresh();
 }
 
@@ -30,6 +33,7 @@ export async function decideProblem(_: FormState, form: FormData): Promise<FormS
     refresh();
     return { error: friendly(err) };
   }
+  emailSoon();
   refresh();
   return {};
 }
@@ -52,8 +56,9 @@ export async function settleNow(): Promise<FormState> {
   await requireAdmin();
   try {
     const r = await settleDueOrders();
+    emailSoon();
     refresh();
-    return { ok: `Done: ${r.confirmed} deliveries confirmed, ${r.paidOut} suppliers paid, ${r.refundsSent} refunds sent, ${r.waiting} waiting for payout setup, ${r.failed} failed.` };
+    return { ok: (await getT())("Done: {confirmed} deliveries confirmed, {paidOut} suppliers paid, {refundsSent} refunds sent, {waiting} waiting for payout setup, {failed} failed.", r) };
   } catch (err) {
     return { error: friendly(err) };
   }

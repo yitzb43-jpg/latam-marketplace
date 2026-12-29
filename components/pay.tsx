@@ -5,9 +5,11 @@ import type { Stripe } from "@stripe/stripe-js";
 import { loadStripe } from "@stripe/stripe-js/pure";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { useT } from "@/lib/i18n/client";
 
 // "Set aside for you for 14:52". When it reaches zero the page reloads and shows what happened.
 export function HoldTimer({ until }: { until: string }) {
+  const t = useT();
   const router = useRouter();
   const [left, setLeft] = useState<number | null>(null);
   useEffect(() => {
@@ -21,8 +23,7 @@ export function HoldTimer({ until }: { until: string }) {
   }, [until, router]);
   return (
     <p className="rounded-[10px] bg-[#fff3cc] px-4 py-3 text-[#6b4a00]">
-      <b>Your items are set aside for you{left !== null && ` for ${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`}.</b> Nobody else can buy them while you pay.
-    </p>
+      <b>{left === null ? t("Your items are set aside for you.") : t("Your items are set aside for you for {time}.", { time: `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}` })}</b>{" "}{t("Nobody else can buy them while you pay.")}</p>
   );
 }
 
@@ -38,6 +39,7 @@ export function StripePay({ clientSecret, publishableKey, label, returnUrl }: { 
 }
 
 function StripeForm({ label, returnUrl }: { label: string; returnUrl: string }) {
+  const t = useT();
   const stripeJs = useStripe();
   const elements = useElements();
   const [error, setError] = useState("");
@@ -50,13 +52,13 @@ function StripeForm({ label, returnUrl }: { label: string; returnUrl: string }) 
       setError("");
       // Only returns if something went wrong; otherwise the browser moves to returnUrl.
       const result = await stripeJs.confirmPayment({ elements, confirmParams: { return_url: returnUrl } });
-      setError(result.error.message ?? "The payment didn't go through. Please try again.");
+      setError(result.error.message ?? t("The payment didn't go through. Please try again."));
       setBusy(false);
     }}>
       <PaymentElement />
       {error && <p role="alert" className="rounded-lg bg-orange-50 p-3 text-sm font-semibold text-rust">{error}</p>}
-      <button className="btn" disabled={!stripeJs || busy}>{busy ? "One moment…" : label}</button>
-      <p className="text-center text-[13px] text-muted">The amount on this button is exactly what you&apos;ll be charged. Payments are processed by Stripe; we never see your card number.</p>
+      <button className="btn" disabled={!stripeJs || busy}>{busy ? t("One moment…") : label}</button>
+      <p className="text-center text-[13px] text-muted">{t("The amount on this button is exactly what you'll be charged. Payments are processed by Stripe; we never see your card number.")}</p>
     </form>
   );
 }

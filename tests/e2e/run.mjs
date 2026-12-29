@@ -2,6 +2,7 @@
 // Usage: npm run build && npm start, then: node tests/e2e/run.mjs
 // Needs Playwright, a local Supabase (npx supabase start) and PAYMENT_PROVIDER=test.
 import { execFileSync } from "node:child_process";
+import { createServer } from "node:http";
 import { createRequire } from "node:module";
 import assert from "node:assert/strict";
 const { chromium } = createRequire(import.meta.url)("playwright");
@@ -11,6 +12,20 @@ const DB = process.env.E2E_DB ?? "postgresql://postgres:postgres@127.0.0.1:54322
 const SHOTS = process.env.E2E_SHOTS;
 const sql = (q) => execFileSync("psql", [DB, "-qAtc", q]).toString().trim();
 const run = Date.now().toString(36);
+// Stands in for the email service (start the site with EMAIL_PROVIDER=resend RESEND_API_URL=http://localhost:3099).
+const mail = [];
+const mailServer = createServer((req, res) => {
+  let body = "";
+  req.on("data", (d) => { body += d; }).on("end", () => { mail.push({ ...JSON.parse(body), key: req.headers["idempotency-key"] }); res.end("{}"); });
+}).listen(3099);
+async function gotMail(to, subject) {
+  for (let i = 0; i < 50; i++) {
+    const found = mail.find((m) => m.to[0] === to && subject.test(m.subject));
+    if (found) return found;
+    await new Promise((r) => setTimeout(r, 100));
+  }
+  assert.fail(`no email "${subject}" to ${to}. Got: ${mail.map((m) => `${m.to}: ${m.subject}`).join(" | ")}`);
+}
 const browser = await chromium.launch();
 const errors = [];
 let step = "";
@@ -129,6 +144,9 @@ try {
   await buyer.sees("The supplier is preparing your order");
   const order = buyer.url().split("/").pop();
 
+  assert.match((await gotMail(buyer.email, /^Order #\d+ is confirmed$/)).html, new RegExp(`/orders/${order}`));
+  assert.match((await gotMail(supplier.email, /^New order #\d+: 12 × Test coffee/)).text, /You receive: \$526\.80/);
+
   say("nobody else can open the order");
   await signUp(other);
   await buyerCompany(other, `Nosy ${run}`);
@@ -149,6 +167,8 @@ try {
   await supplier.getByLabel("Write a message").fill("Shipped today!");
   await supplier.press_("Send");
   await supplier.sees("Shipped today!");
+  assert.match((await gotMail(buyer.email, /is on its way$/)).text, /JD014600/);
+  assert.match((await gotMail(buyer.email, /^New message from Finca/)).text, /Shipped today!/);
   await buyer.go(`/orders/${order}`);
   await buyer.sees("Shipped today!");
   await buyer.shot("order-mobile");
@@ -164,6 +184,8 @@ try {
   assert.ok(settled.paidOut >= 1, JSON.stringify(settled));
   assert.equal(sql(`select status from orders where id = '${order}'`), "completed");
   assert.equal(sql(`select amount_cents from ledger_entries where order_id = '${order}' and kind = 'transfer'`), "-52680");
+
+  await gotMail(supplier.email, /^You've been paid for order/);
 
   say("buyer leaves a review that shows on the product");
   await buyer.go(`/orders/${order}`);
@@ -222,6 +244,76 @@ try {
   await buyer.press_("Continue to payment: $63.50");
   await buyer.sees("The price changed");
 
+  say("cart: works before logging in, one order per supplier, cancelling puts things back");
+  sql(`update product_variants set unit_price_cents = 5000 where product_id = '${product}'`);
+  await supplier.go("/supplier/products/new");
+  await supplier.getByLabel("Name").fill(`Test mugs ${run}`);
+  await supplier.getByLabel("Category").selectOption("Furniture and decor");
+  await supplier.getByLabel("One unit is a").fill("box");
+  await supplier.locator("[name=unit_price]").fill("20");
+  await supplier.locator("[name=stock]").fill("10");
+  await supplier.press_("Save product");
+  await supplier.sees("Product saved.");
+  const mugs = sql(`select id from products where title = 'Test mugs ${run}'`);
+  const sample = sql("select p.id from products p join companies c on c.id = p.supplier_id where c.is_sample and p.title = 'Leather belt'");
+  const shopper = await person("shopper", true);
+  for (const id of [product, mugs, sample]) {
+    await shopper.go(`/products/${id}`);
+    await shopper.press_("Add to cart");
+    await shopper.sees("Added to your cart.");
+  }
+  await shopper.getByRole("link", { name: "See your cart" }).click();
+  await shopper.getByRole("link", { name: "Check out: $83.50" }).waitFor(); // 50 + 12 + 1.50 shipping + 20
+  await shopper.getByLabel(`Quantity of Test mugs ${run}`).fill("99");
+  await shopper.sees("Only 10 in stock.");
+  await shopper.getByLabel(`Quantity of Test mugs ${run}`).fill("3");
+  await shopper.getByRole("link", { name: "Check out: $123.50" }).waitFor();
+  await shopper.shot("cart-mobile");
+  await shopper.getByRole("link", { name: "Check out: $123.50" }).click();
+  await shopper.waitForURL("**/login**");
+  await shopper.getByRole("link", { name: "Create an account" }).click();
+  await shopper.getByLabel("Work email").fill(shopper.email);
+  await shopper.getByLabel("Password").fill("correct-horse-battery");
+  await shopper.press_("Create account");
+  await shopper.waitForURL("**/onboarding**");
+  await buyerCompany(shopper, `Shopper ${run}`);
+  await shopper.waitForURL("**/checkout?cart=**");
+  await address(shopper);
+  await shopper.press_("Continue to payment: $123.50");
+  await shopper.sees("Your items are set aside for you for");
+  await shopper.press_("Cancel this order");
+  await shopper.waitForURL("**/cart");
+  await shopper.getByRole("link", { name: "Check out: $123.50" }).click();
+  await shopper.press_("Continue to payment: $123.50");
+  await shopper.press_("Pay $123.50 (test)");
+  await shopper.sees("You still have items in your cart from another supplier.");
+  await shopper.shot("order-cart-mobile");
+  const cartOrder = shopper.url().split("/").pop();
+  assert.equal(sql(`select count(distinct variant_id) from order_items where order_id = '${cartOrder}'`), "2");
+  await gotMail(shopper.email, /is confirmed$/);
+  await shopper.go("/cart");
+  assert.equal(await shopper.getByRole("link", { name: /^Check out/ }).count(), 1, "only the other supplier is left");
+  await shopper.getByRole("button", { name: "Remove Leather belt" }).click();
+  await shopper.sees("Your cart is empty");
+
+  say("Spanish: the switch is remembered, pages and emails follow, search finds samples");
+  await shopper.press_("Español");
+  await shopper.sees("Tu carrito está vacío");
+  assert.equal(await shopper.locator("html").getAttribute("lang"), "es");
+  await shopper.go("/products?q=cinturón");
+  await shopper.sees("Cinturón de cuero");
+  await shopper.go(`/orders/${cartOrder}`);
+  await shopper.sees("El proveedor está preparando tu pedido");
+  await shopper.shot("order-es-mobile");
+  await shopper.getByRole("button", { name: "Cancelar y reembolsar" }).click();
+  await shopper.sees("Se te devolvió el total de $123.50");
+  assert.match((await gotMail(shopper.email, /^Tu reembolso del pedido/)).html, /lang="es"/);
+  const visitor = await (await browser.newContext({ locale: "es-MX" })).newPage();
+  await visitor.goto(SITE);
+  await visitor.getByText("Compra por categoría").waitFor();
+  assert.equal(new Set(mail.map((m) => m.key)).size, mail.length, "no email was sent twice");
+  assert.equal(sql("select count(*) from email_outbox where status = 'waiting' and attempts > 0"), "0");
+
   say("desktop pages");
   for (const [name, path] of [["home", "/"], ["products", "/products"], ["how", "/how-it-works"], ["sell", "/sell"], ["login", "/login"]]) { await other.go(path); await other.shot(name); }
 } catch (e) {
@@ -229,6 +321,7 @@ try {
   process.exitCode = 1;
   if (SHOTS) for (const [i, c] of browser.contexts().entries()) await c.pages()[0].screenshot({ path: `${SHOTS}/fail-${i}.png` });
 } finally {
+  mailServer.close();
   await browser.close();
 }
 if (errors.length) { console.error("\nBrowser errors:\n" + errors.join("\n")); process.exitCode = 1; }

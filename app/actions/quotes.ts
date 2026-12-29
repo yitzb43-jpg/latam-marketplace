@@ -2,6 +2,7 @@
 import { refresh } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireCompany, requireSupplier } from "@/lib/auth";
+import { emailSoon } from "@/lib/email";
 import { friendly, type FormState } from "@/lib/errors";
 import { toCents, toInt } from "@/lib/format";
 import { supabaseAdmin } from "@/lib/supabase/admin";
@@ -31,6 +32,7 @@ export async function requestQuote(_: FormState, form: FormData): Promise<FormSt
     })
     .select("id").single();
   if (error) return { error: friendly(error) };
+  emailSoon();
   redirect(`/quotes/${data.id}`);
 }
 
@@ -52,6 +54,7 @@ export async function sendOffer(_: FormState, form: FormData): Promise<FormState
     .select("id");
   if (error) return { error: friendly(error) };
   if (!data.length) return { error: "This quote can't be changed anymore." };
+  emailSoon();
   refresh();
   return { ok: "Offer sent. The buyer can accept it now." };
 }
@@ -67,5 +70,6 @@ export async function closeQuote(form: FormData) {
       .eq("id", id).eq(side, company.id).in("status", ["open", "quoted"]);
     if (error) throw error;
   }
+  emailSoon();
   refresh();
 }

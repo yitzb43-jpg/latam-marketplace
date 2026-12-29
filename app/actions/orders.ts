@@ -1,9 +1,13 @@
 "use server";
 import { refresh } from "next/cache";
 import { redirect } from "next/navigation";
+import { buyAgain } from "./cart";
 import { getSession, requireCompany } from "@/lib/auth";
+import { changeCart, parseItems } from "@/lib/cart";
 import { US_STATES } from "@/lib/config";
 import { rpc } from "@/lib/db";
+import { emailSoon } from "@/lib/email";
+import { getT } from "@/lib/i18n/server";
 import { friendly, type FormState } from "@/lib/errors";
 import { toInt } from "@/lib/format";
 import { payments } from "@/lib/payments";
@@ -13,12 +17,14 @@ import { supabaseAdmin } from "@/lib/supabase/admin";
 
 const text = (f: FormData, name: string, max = 200) => String(f.get(name) ?? "").trim().slice(0, max);
 
+const CART_KEY = "cart-"; // marks orders that came from the cart
+
 // Loads an order only if the logged-in person's company is on the right side of it.
 async function myOrder(orderId: string, side: "buyer" | "supplier" | "either") {
   const { company, user } = await requireCompany(`/orders/${orderId}`);
   const { data: order } = await supabaseAdmin()
     .from("orders")
-    .select("id, status, buyer_company_id, supplier_company_id, paid_at, payment_provider, provider_payment_id, total_cents, currency, payment_processing")
+    .select("id, status, buyer_company_id, supplier_company_id, paid_at, payment_provider, provider_payment_id, total_cents, currency, payment_processing, idempotency_key")
     .eq("id", orderId)
     .maybeSingle();
   const isBuyer = order?.buyer_company_id === company.id;
@@ -42,22 +48,24 @@ export async function checkout(_: FormState, form: FormData): Promise<FormState>
   if (!/^\d{5}(-\d{4})?$/.test(shipTo.zip)) return { error: "Please enter a 5-digit ZIP code." };
 
   const expectedTotalCents = toInt(form.get("expected_total"), 1, 2_000_000_000);
-  const quantity = toInt(form.get("quantity"), 1, 1_000_000);
-  const variantId = text(form, "variant");
+  const items = parseItems(text(form, "items", 4000)); // one or more products of one supplier
   const quoteId = text(form, "quote");
-  if (!expectedTotalCents || (!quoteId && (!variantId || !quantity))) return { error: "Please go back and choose a quantity." };
+  const fromCart = form.get("from") === "cart";
+  if (!expectedTotalCents || (!quoteId && !items.length)) return { error: "Please go back and choose a quantity." };
 
   let orderId: string;
   try {
     orderId = await placeOrder({
       userId: session.user.id, companyId: session.company.id,
-      ...(quoteId ? { quoteId } : { item: { variantId, quantity: quantity! } }),
-      shipTo, expectedTotalCents, key: text(form, "key", 80),
+      ...(quoteId ? { quoteId } : { items }),
+      shipTo, expectedTotalCents, key: `${fromCart ? CART_KEY : ""}${text(form, "key", 60)}`,
     });
   } catch (err) {
     if (err instanceof TooManyHolds) return { error: "You have 5 unpaid orders open. Pay or cancel one of them first." };
     return { error: friendly(err) };
   }
+  // These items now belong to the order. Cancelling it before paying puts them back.
+  if (fromCart) await changeCart((cart) => cart.filter((c) => !items.some((i) => i.variantId === c.variantId)));
   redirect(`/checkout/${orderId}`);
 }
 
@@ -71,12 +79,15 @@ export async function payInTestMode(form: FormData) {
       providerPaymentId: order.provider_payment_id, amountCents: order.total_cents, currency: order.currency,
     });
   }
+  emailSoon();
   redirect(`/orders/${order.id}`);
 }
 
 export async function cancelUnpaid(form: FormData) {
   const { order } = await myOrder(text(form, "order"), "buyer");
-  if (!order.payment_processing) await rpc("release_order_hold", { p_order_id: order.id });
+  if (order.payment_processing) redirect(`/orders/${order.id}`);
+  await rpc("release_order_hold", { p_order_id: order.id });
+  if (order.idempotency_key.includes(`:${CART_KEY}`)) await buyAgain(form); // back to the cart
   redirect("/orders");
 }
 
@@ -90,6 +101,7 @@ export async function shipOrder(_: FormState, form: FormData): Promise<FormState
     p_order_id: order.id, p_carrier: text(form, "carrier"),
     p_tracking_number: text(form, "tracking") || null, p_estimated_arrival: eta,
   });
+  emailSoon();
   refresh();
   return status === "shipped" ? { ok: "Marked as shipped. The buyer can see it now." } : { error: "This order can't be shipped anymore." };
 }
@@ -106,6 +118,7 @@ export async function confirmDelivery(_: FormState, form: FormData): Promise<For
     // The delivery is saved; the hourly job (lib/services/orders.ts) tries the payout again.
     console.error("payout failed, will retry", order.id, err);
   }
+  emailSoon();
   refresh();
   return {};
 }
@@ -115,6 +128,7 @@ export async function reportProblem(_: FormState, form: FormData): Promise<FormS
   const note = text(form, "note", 2000);
   if (!note) return { error: "Please tell us what's wrong." };
   const status = await rpc<string>("report_problem", { p_order_id: order.id, p_note: note });
+  emailSoon();
   refresh();
   return status === "disputed" ? {} : { error: "This order can't be reported anymore." };
 }
@@ -128,8 +142,10 @@ export async function cancelPaid(_: FormState, form: FormData): Promise<FormStat
   } catch (err) {
     const e = friendly(err);
     refresh();
-    return { error: `${e} If it was already cancelled, the refund is retried automatically.` };
+    const t = await getT();
+    return { error: `${t(e)} ${t("If it was already cancelled, the refund is retried automatically.")}` };
   }
+  emailSoon();
   refresh();
   return {};
 }
@@ -160,6 +176,7 @@ export async function sendMessage(_: FormState, form: FormData): Promise<FormSta
     .from("messages")
     .insert({ ...ids, sender_company_id: me.company.id, sender_user_id: me.user.id, body });
   if (error) return { error: friendly(error) };
+  emailSoon();
   refresh();
   return { ok: "Sent." };
 }
@@ -170,11 +187,16 @@ export async function leaveReview(_: FormState, form: FormData): Promise<FormSta
   if (!rating) return { error: "Please choose a number of stars." };
   if (order.status !== "completed" && order.status !== "delivered") return { error: "You can review an order once it has arrived." };
   const db = supabaseAdmin();
-  const { data: item } = await db
-    .from("order_items").select("variant:product_variants(product_id)").eq("order_id", order.id).limit(1).single();
+  const { data: bought, error: readError } = await db
+    .from("order_items").select("variant:product_variants(product_id)").eq("order_id", order.id);
+  if (readError) throw readError;
+  // One review per order. With several products, the buyer says which one it's about.
+  const products = bought.map((b) => (b.variant as unknown as { product_id: string }).product_id);
+  const productId = products.find((p) => p === form.get("product")) ?? (new Set(products).size === 1 ? products[0] : null);
+  if (!productId) return { error: "Please choose which product your review is about." };
   const { error } = await db.from("reviews").upsert({
     order_id: order.id, supplier_company_id: order.supplier_company_id, rating, body: text(form, "body", 2000) || null,
-    product_id: (item!.variant as unknown as { product_id: string }).product_id,
+    product_id: productId,
   });
   if (error) return { error: friendly(error) };
   refresh();

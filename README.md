@@ -75,6 +75,17 @@ npm run dev                  # http://localhost:3000
 Make yourself an admin (use the email you signed up with, in lower case):
 `insert into platform_admins values ('you@example.com');`
 
+## Cart, emails and languages
+
+- **Cart** (`lib/cart.ts`): kept in a cookie, so it works before logging in. Each supplier is checked
+  out as its own order, because each one ships, is paid and can be refunded separately.
+- **Emails** (`lib/email`): the database queues them (`email_outbox`) in the same transaction as the
+  change they're about; the server sends them right after, and the hourly job retries. Off until
+  `EMAIL_PROVIDER=resend`, `RESEND_API_KEY` and `EMAIL_FROM` are set. The words are in `write.ts`.
+- **Spanish** (`lib/i18n`): write English inside `t("...")` and add the Spanish to `es.json`.
+  `node tests/spanish.mjs` lists anything missing; CI runs it. What suppliers and buyers type is
+  shown as typed. Supabase's own sign-up and password emails are edited in its dashboard.
+
 ## Before taking real money
 
 - Stripe: create the account, turn on Connect, set the four Stripe values in `.env.example`, set
@@ -112,5 +123,4 @@ Last local run: 90 simultaneous clients for 60 s, about 84,000 operations, 0 fai
 checkout, shipping, payouts, quotes, refunds and privacy between companies.
 
 ## Not built yet
-Shopping cart (one product per order today), sales tax, email notifications, Spanish, inviting
-teammates, and refunds after a supplier was already paid (do those in Stripe).
+Sales tax, inviting teammates, and refunds after a supplier was already paid (do those in Stripe).

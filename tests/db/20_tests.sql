@@ -241,4 +241,64 @@ begin
 end $$;
 reset role;
 
+-- 10. Emails: the right people hear about it once, nothing is handed out twice, old news is dropped.
+do $$
+declare
+  buyer uuid := '10000000-0000-0000-0000-00000000000a'; supplier uuid := '10000000-0000-0000-0000-00000000000c';
+  o uuid; q uuid; n integer; first_id bigint;
+begin
+  truncate email_outbox;
+  update auth.users set raw_user_meta_data = '{"lang":"es"}' where email = 'supplier@example.com';
+  perform adjust_stock('30000000-0000-0000-0000-000000000001', '40000000-0000-0000-0000-000000000001', 50, 'restock');
+  o := place_order(buyer, '[{"variant_id":"30000000-0000-0000-0000-000000000001","quantity":1}]', 'key-mail-0001');
+  assert (select count(*) from email_outbox) = 0, 'no email for an unpaid order';
+  perform confirm_payment(o, 'pi_mail', (select total_cents from orders where id = o));
+  perform confirm_payment(o, 'pi_mail', (select total_cents from orders where id = o));
+  assert (select string_agg(kind, ',' order by kind) from email_outbox) = 'order_confirmed,order_new', 'one email each';
+  perform mark_shipped(o, 'DHL', 'X1', current_date + 3);
+  perform report_problem(o, 'torn');
+  assert exists (select 1 from email_outbox where kind = 'admin_problem' and user_id = '00000000-0000-0000-0000-0000000000c1'), 'admins hear about problems';
+
+  insert into messages (order_id, sender_company_id, body) values (o, buyer, 'hi'), (o, buyer, 'hello?');
+  assert (select count(*) from email_outbox where kind = 'message_new') = 1, 'a burst of messages is one email';
+
+  insert into quotes (buyer_company_id, supplier_company_id, variant_id, quantity)
+  values (buyer, supplier, '30000000-0000-0000-0000-000000000001', 5) returning id into q;
+  update quotes set status = 'quoted', unit_price_cents = 100, shipping_cents = 0, valid_until = now() + interval '1 day' where id = q;
+  update quotes set offer_note = 'same price' where id = q;
+  update quotes set unit_price_cents = 90 where id = q;
+  assert (select count(*) from email_outbox where kind = 'quote_offer') = 2, 'a new price is news, a new note is not';
+
+  select count(*), min(c.id) into n, first_id from claim_emails(50) c;
+  assert n = (select count(*) from email_outbox), 'all handed out';
+  assert (select count(*) from claim_emails(50)) = 0, 'never handed out twice';
+  perform finish_email(first_id);
+  perform finish_email(first_id + 1, 'service down');
+  update email_outbox set try_after = now() where status = 'waiting';
+  assert (select count(*) from claim_emails(50)) = n - 1, 'sent ones are done, failed ones come back';
+  update email_outbox set try_after = now(), created_at = now() - interval '3 days' where status = 'waiting';
+  assert (select count(*) from claim_emails(50)) = 0, 'old news is dropped';
+end $$;
+
+-- 11. An order with several products from one supplier.
+do $$
+declare p uuid; v2 uuid; o uuid;
+begin
+  p := save_product('10000000-0000-0000-0000-00000000000c', null, '{"title":"Mugs","category":"x","status":"active","origin_country":"MX","lead_time_days":1,
+    "sku":"MUG","unit":"box","unit_price_cents":1000,"min_order_qty":2,"shipping_base_cents":300,"shipping_per_unit_cents":0,"stock":10}', null);
+  select id into v2 from product_variants where product_id = p;
+  o := place_order('10000000-0000-0000-0000-00000000000a', jsonb_build_array(
+    jsonb_build_object('variant_id', '30000000-0000-0000-0000-000000000001', 'quantity', 2),
+    jsonb_build_object('variant_id', v2, 'quantity', 3)), 'key-cart-0001');
+  assert (select subtotal_cents from orders where id = o) = 3000 + 2 * unit_price_for('30000000-0000-0000-0000-000000000001', 2);
+  assert (select shipping_cents from orders where id = o) = 300 + shipping_for('30000000-0000-0000-0000-000000000001', 2);
+  begin
+    perform place_order('10000000-0000-0000-0000-00000000000a', jsonb_build_array(
+      jsonb_build_object('variant_id', '30000000-0000-0000-0000-000000000001', 'quantity', 2),
+      jsonb_build_object('variant_id', v2, 'quantity', 99)), 'key-cart-0002');
+    raise exception 'expected insufficient_stock';
+  exception when others then assert sqlerrm = 'insufficient_stock', 'wrong error: ' || sqlerrm; end;
+  assert (select reserved from stock_levels where variant_id = v2) = 3, 'one short item holds nothing at all';
+end $$;
+
 select 'ALL TESTS PASSED' as result;

@@ -1,6 +1,8 @@
 // The same price rules as unit_price_for() and shipping_for() in the database, so pages can
 // show the full total instantly. The database always recalculates at checkout and refuses the
 // order if its total differs from the one shown here.
+import type { T } from "./i18n/translate";
+
 export type Tier = { min_qty: number; unit_price_cents: number };
 export type Priced = {
   unit_price_cents: number;
@@ -18,11 +20,11 @@ export function priceFor(v: Priced, qty: number) {
   return { unit, goods: unit * qty, shipping, total: unit * qty + shipping };
 }
 
-export function priceBands(v: Priced) {
+export function priceBands(v: Priced, t: T) {
   const steps = [{ min_qty: 1, unit_price_cents: v.unit_price_cents }, ...v.price_tiers].sort((a, b) => a.min_qty - b.min_qty);
   return steps.map((s, i) => {
     const next = steps[i + 1]?.min_qty;
-    const label = next ? (next - 1 === s.min_qty ? `${s.min_qty}` : `${s.min_qty} to ${next - 1}`) : `${s.min_qty} or more`;
+    const label = next ? (next - 1 === s.min_qty ? `${s.min_qty}` : t("{from} to {to}", { from: s.min_qty, to: next - 1 })) : t("{n} or more", { n: s.min_qty });
     return { ...s, label };
   });
 }

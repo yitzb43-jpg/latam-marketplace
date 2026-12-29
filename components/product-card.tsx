@@ -3,8 +3,10 @@ import { COUNTRIES } from "@/lib/config";
 import { money } from "@/lib/format";
 import type { ListedProduct } from "@/lib/queries";
 import { ProductPhoto, SampleTag } from "./ui";
+import { getT } from "@/lib/i18n/server";
 
-export function ProductCard({ p }: { p: ListedProduct }) {
+export async function ProductCard({ p }: { p: ListedProduct }) {
+  const t = await getT();
   const v = p.product_variants[0];
   if (!v) return null;
   const low = Math.min(v.unit_price_cents, ...v.price_tiers.map((t) => t.unit_price_cents));
@@ -16,9 +18,9 @@ export function ProductCard({ p }: { p: ListedProduct }) {
       </div>
       <div className="flex flex-1 flex-col gap-1.5 p-3 sm:p-4">
         <h3 className="text-[15px] font-semibold leading-snug sm:text-base">{p.title}</h3>
-        <p><span className="font-display text-base font-bold sm:text-xl">{low < v.unit_price_cents ? `${money(low)} to ${money(v.unit_price_cents)}` : money(v.unit_price_cents)}</span></p>
-        <p className="text-sm text-muted">per {v.title} · minimum {v.min_order_qty}</p>
-        <p className="mt-auto pt-2 text-sm text-muted">{p.supplier.display_name}{p.origin_country && `, ${COUNTRIES[p.origin_country]}`}</p>
+        <p><span className="font-display text-base font-bold sm:text-xl">{low < v.unit_price_cents ? t("{amount} to {amount2}", { amount: money(low), amount2: money(v.unit_price_cents) }) : money(v.unit_price_cents)}</span></p>
+        <p className="text-sm text-muted">{t("per {title} · minimum {minOrderQty}", { title: v.title, minOrderQty: v.min_order_qty })}</p>
+        <p className="mt-auto pt-2 text-sm text-muted">{p.supplier.display_name}{p.origin_country && `, ${t(COUNTRIES[p.origin_country])}`}</p>
       </div>
     </Link>
   );

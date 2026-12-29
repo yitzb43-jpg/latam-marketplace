@@ -4,8 +4,11 @@ import { Empty, SampleTag, Stars, Verified } from "@/components/ui";
 import { COUNTRIES } from "@/lib/config";
 import { findProducts, isId } from "@/lib/queries";
 import { supabaseForUser } from "@/lib/supabase/server";
+import { getSampleWords, getT } from "@/lib/i18n/server";
 
 export default async function SupplierPage({ params }: { params: Promise<{ id: string }> }) {
+  const t = await getT();
+  const say = await getSampleWords();
   const { id } = await params;
   if (!isId(id)) notFound();
   const db = await supabaseForUser();
@@ -22,13 +25,13 @@ export default async function SupplierPage({ params }: { params: Promise<{ id: s
         <h1 className="title">{supplier.display_name}</h1>
         <div className="flex flex-wrap gap-x-4 gap-y-1">
           {supplier.is_sample ? <SampleTag /> : supplier.verification === "verified" && <Verified />}
-          <span className="text-muted">{[supplier.city, supplier.region, COUNTRIES[supplier.country]].filter(Boolean).join(", ")}</span>
+          <span className="text-muted">{[supplier.city, supplier.region, t(COUNTRIES[supplier.country])].filter(Boolean).join(", ")}</span>
           {reviews && reviews.length > 0 && <Stars rating={reviews.reduce((n, r) => n + r.rating, 0) / reviews.length} count={reviews.length} />}
         </div>
-        {supplier.description && <p className="max-w-3xl whitespace-pre-line text-muted">{supplier.description}</p>}
+        {supplier.description && <p className="max-w-3xl whitespace-pre-line text-muted">{say(supplier.description)}</p>}
       </section>
-      <h2 className="text-2xl">Products</h2>
-      {products.length ? <ProductGrid products={products} /> : <Empty title="No products yet" />}
+      <h2 className="text-2xl">{t("Products")}</h2>
+      {products.length ? <ProductGrid products={products} /> : <Empty title={t("No products yet")} />}
     </div>
   );
 }

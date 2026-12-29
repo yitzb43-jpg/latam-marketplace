@@ -3,6 +3,8 @@ import { redirect } from "next/navigation";
 import { requireCompany, requireLogin, safeNext } from "@/lib/auth";
 import { COUNTRIES, siteUrl } from "@/lib/config";
 import { rpc } from "@/lib/db";
+import { emailSoon } from "@/lib/email";
+import { getLang, getT } from "@/lib/i18n/server";
 import { friendly, type FormState } from "@/lib/errors";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { supabaseForUser } from "@/lib/supabase/server";
@@ -19,7 +21,7 @@ export async function signUp(_: FormState, form: FormData): Promise<FormState> {
   const { data, error } = await supabase.auth.signUp({
     email,
     password,
-    options: { emailRedirectTo: `${siteUrl()}/auth/confirm?next=${encodeURIComponent(next)}` },
+    options: { data: { lang: await getLang() }, emailRedirectTo: `${siteUrl()}/auth/confirm?next=${encodeURIComponent(next)}` },
   });
   if (error) {
     console.error("sign up", error.code);
@@ -29,7 +31,7 @@ export async function signUp(_: FormState, form: FormData): Promise<FormState> {
     return { error: "We couldn't create the account. Please check your email address and try again." };
   }
   if (data.session) redirect(next);
-  return { ok: `Almost done. We sent a link to ${email}. Open it to confirm your email.` };
+  return { ok: (await getT())("Almost done. We sent a link to {email}. Open it to confirm your email.", { email }) };
 }
 
 export async function logIn(_: FormState, form: FormData): Promise<FormState> {
@@ -94,6 +96,7 @@ export async function createCompany(_: FormState, form: FormData): Promise<FormS
   } catch (err) {
     return { error: friendly(err) };
   }
+  emailSoon();
   redirect(kind === "buyer" ? safeNext(form.get("next"), "/products") : "/supplier");
 }
 

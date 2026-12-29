@@ -12,7 +12,7 @@ export type ShipTo = {
 export async function placeOrder(input: {
   userId: string;
   companyId: string;
-  item?: { variantId: string; quantity: number };
+  items?: { variantId: string; quantity: number }[];
   quoteId?: string;
   shipTo: ShipTo;
   expectedTotalCents: number;
@@ -33,7 +33,7 @@ export async function placeOrder(input: {
 
   return rpc<string>("place_order", {
     p_buyer_company_id: input.companyId,
-    p_items: input.item ? [{ variant_id: input.item.variantId, quantity: input.item.quantity }] : null,
+    p_items: input.items?.map((i) => ({ variant_id: i.variantId, quantity: i.quantity })) ?? null,
     p_idempotency_key: `${input.userId}:${input.key}`,
     p_user_id: input.userId,
     p_ship_to: input.shipTo,
@@ -42,16 +42,17 @@ export async function placeOrder(input: {
   });
 }
 
-async function isSampleOrder({ item, quoteId }: { item?: { variantId: string }; quoteId?: string }) {
+async function isSampleOrder({ items, quoteId }: { items?: { variantId: string }[]; quoteId?: string }) {
   const db = supabaseAdmin();
-  let variantId = item?.variantId;
-  if (quoteId) variantId = (await db.from("quotes").select("variant_id").eq("id", quoteId).single()).data?.variant_id;
-  const { data } = await db
+  let ids = items?.map((i) => i.variantId) ?? [];
+  if (quoteId) ids = [(await db.from("quotes").select("variant_id").eq("id", quoteId).single()).data?.variant_id];
+  const { data, error } = await db
     .from("product_variants")
     .select("product:products!inner(supplier:companies!supplier_id(is_sample))")
-    .eq("id", variantId ?? "").maybeSingle();
-  const product = data?.product as unknown as { supplier: { is_sample: boolean } } | undefined;
-  return product?.supplier.is_sample !== false;
+    .in("id", ids);
+  if (error) throw error;
+  const products = data.map((d) => d.product as unknown as { supplier: { is_sample: boolean } });
+  return products.length === 0 || products.some((p) => p.supplier.is_sample !== false);
 }
 
 export class TooManyHolds extends Error {}

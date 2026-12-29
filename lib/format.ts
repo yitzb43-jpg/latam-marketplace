@@ -1,18 +1,7 @@
+import type { T } from "./i18n/translate";
+
 export function money(cents: number) {
   return (cents / 100).toLocaleString("en-US", { style: "currency", currency: "USD" });
-}
-
-export function day(iso: string | null | undefined) {
-  if (!iso) return "";
-  // Plain dates ("2026-12-28") are calendar days: don't shift them across time zones.
-  const zone = iso.length === 10 ? "UTC" : "America/New_York";
-  return new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: zone });
-}
-
-export function dayTime(iso: string) {
-  return new Date(iso).toLocaleString("en-US", {
-    month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: "America/New_York",
-  });
 }
 
 // "$12.50" typed by a person to 1250. Returns null when it isn't a sensible amount.
@@ -54,3 +43,9 @@ export const QUOTE_STATUS: Record<string, string> = {
   declined: "Declined",
   cancelled: "Cancelled",
 };
+
+type Named = { items: { quantity: number; title: string }[] };
+export function orderName({ items }: Named, t: T) {
+  return items.length === 1 ? `${items[0].quantity} × ${items[0].title}`
+    : t("{name} and {n} more", { name: items[0].title, n: items.length - 1 });
+}

@@ -1,7 +1,7 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import { getT, titled } from "@/lib/i18n/server";
 
-export const metadata: Metadata = { title: "How it works" };
+export const generateMetadata = titled("How it works");
 
 const QA = [
   ["What do I pay as a buyer?", "The total on the product page: goods plus shipping. There is no marketplace fee for buyers."],
@@ -12,12 +12,13 @@ const QA = [
   ["Who are the suppliers?", "Businesses in Mexico and South America. We check each one before their products go live."],
 ];
 
-export default function HowItWorks() {
+export default async function HowItWorks() {
+  const t = await getT();
   return (
     <div className="page max-w-3xl">
-      <h1 className="title">How it works</h1>
-      {QA.map(([q, a]) => <section key={q} className="card"><h2 className="text-lg">{q}</h2><p className="mt-1 text-muted">{a}</p></section>)}
-      <div><Link href="/products" className="btn">Browse products</Link></div>
+      <h1 className="title">{t("How it works")}</h1>
+      {QA.map(([q, a]) => <section key={q} className="card"><h2 className="text-lg">{t(q)}</h2><p className="mt-1 text-muted">{t(a)}</p></section>)}
+      <div><Link href="/products" className="btn">{t("Browse products")}</Link></div>
     </div>
   );
 }
