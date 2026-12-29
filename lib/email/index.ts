@@ -1,4 +1,4 @@
-// Sends the emails the database has queued (supabase/migrations/20261229000100_emails.sql).
+// Sends the emails the database has queued (supabase/migrations/20261229053815_emails.sql).
 import { after } from "next/server";
 import { rpc } from "@/lib/db";
 import { isLang, translator } from "@/lib/i18n/translate";
