@@ -4,3 +4,7 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+# Runs the Next.js pages and API routes on Netlify. Without it every page is a 404.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
